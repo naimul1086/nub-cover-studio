@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUB Cover Studio — Assignment & Lab Report Cover Maker</title>
+<meta name="description" content="Free cover page maker for Northern University Bangladesh students. Assignment, lab report, project, thesis and group covers with live preview. Download PDF or DOC.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <img src="assets/nub-logo.png" alt="Northern University Bangladesh logo">
+    <span class="brand-text">
+      <strong>NUB Cover Studio</strong>
+      <small>Assignment &amp; Lab Report Maker</small>
+    </span>
+  </a>
+  <nav class="top-actions">
+    <span class="badge-free">100% Free · No Sign-up</span>
+    <button class="icon-btn" id="themeToggle" type="button" title="Dark / light mode" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button class="btn btn-ghost" id="btnSampleTop" type="button">Sample Data</button>
+    <button class="btn btn-primary" id="btnPdfTop" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      Download PDF
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Northern University Bangladesh</p>
+    <h1>Assignment &amp; Lab Report<br>Cover Page Maker</h1>
+    <p class="hero-sub">Template choose koro, nijer info dao, live preview dekho — tarpor ek click-e <strong>PDF</strong> ba <strong>DOC</strong> download. Individual ar group, duitai ache.</p>
+    <div class="hero-stats">
+      <div><strong>12</strong><span>Document types</span></div>
+      <div><strong>18</strong><span>Design styles</span></div>
+      <div><strong>216</strong><span>Combinations</span></div>
+      <div><strong>A4</strong><span>Print ready</span></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <img src="assets/nub-logo-horizontal.png" alt="Northern University Bangladesh">
+    <ul>
+      <li>University logo &amp; name by default</li>
+      <li>Submission date auto — ajker date</li>
+      <li>Group member table with name + ID</li>
+      <li>Info browser-ei save thake, server-e jay na</li>
+    </ul>
+  </div>
+</section>
+
+<div class="mobile-tabs" role="tablist">
+  <button type="button" class="mtab active" data-tab="form">Fill Info</button>
+  <button type="button" class="mtab" data-tab="preview">Live Preview</button>
+</div>
+
+<main class="layout">
+  <!-- ===================== FORM ===================== -->
+  <form class="panel form-panel" id="coverForm" autocomplete="off">
+
+    <section class="fsection">
+      <h2><span class="step">1</span> Document Type</h2>
+      <div class="chip-grid" id="docTypeChips"></div>
+      <div class="grid2">
+        <label class="field">
+          <span id="docNumberLabel">Assignment No.</span>
+          <input type="text" id="docNumber" placeholder="e.g. 01">
+        </label>
+        <label class="field">
+          <span>Logo Style</span>
+          <select id="logoStyle">
+            <option value="emblem">Emblem + University Name</option>
+            <option value="horizontal">Horizontal Logo</option>
+            <option value="banner">Banner Logo</option>
+          </select>
+        </label>
+      </div>
+      <label class="field">
+        <span>Topic / Title</span>
+        <textarea id="topic" rows="2" placeholder="e.g. Design and Analysis of Sorting Algorithms"></textarea>
+      </label>
+      <div class="grid2">
+        <label class="field">
+          <span>Course Title</span>
+          <input type="text" id="courseTitle" placeholder="e.g. Data Structures">
+        </label>
+        <label class="field">
+          <span>Course Code</span>
+          <input type="text" id="courseCode" placeholder="e.g. CSE 2101">
+        </label>
+      </div>
+    </section>
+
+    <section class="fsection">
+      <h2><span class="step">2</span> Design Template</h2>
+      <div class="template-grid" id="templateGrid"></div>
+
+      <div class="customize">
+        <h3>Customize — Font, Form Style &amp; Logo</h3>
+        <label class="field">
+          <span>Cover Font</span>
+          <select id="coverFont">
+            <option value="modern">Modern (Poppins + Serif Title)</option>
+            <option value="serif">Classic Serif (Playfair + Georgia)</option>
+            <option value="times">Times New Roman</option>
+            <option value="clean">Clean (Inter)</option>
+            <option value="bangla">Bangla Friendly (Hind Siliguri)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Submit Form Style</span>
+          <select id="formStyle">
+            <option value="auto">Auto — prottek layout-e alada style</option>
+            <option value="plain">Plain Column (standard)</option>
+            <option value="card">Border Card</option>
+            <option value="accent">Side Accent Bar</option>
+            <option value="bar">Heading Bar</option>
+            <option value="divider">Minimal Divider</option>
+            <option value="centered">Centered Formal</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Logo Size — <span class="range-val" id="logoSizeVal">100%</span></span>
+          <input type="range" id="logoSize" min="60" max="150" step="5" value="100">
+        </label>
+        <div class="field">
+          <span>Your Own Logo (optional)</span>
+          <div class="upload-row">
+            <input type="file" id="logoUpload" accept="image/*">
+            <button type="button" class="btn btn-ghost" id="btnResetLogo">Use NUB Logo</button>
+          </div>
+          <p class="hint">Nijer university / department-er logo upload korle setai cover-e bosbe. Na dile Northern University Bangladesh-er logo thakbe.</p>
+        </div>
+        <div class="check-row">
+          <label class="check"><input type="checkbox" id="showLogo" checked> Show logo</label>
+          <label class="check"><input type="checkbox" id="showFrame" checked> Show border frame</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="fsection">
+      <h2><span class="step">3</span> University &amp; Academic Info</h2>
+      <div class="grid2">
+        <label class="field">
+          <span>University Name</span>
+          <input type="text" id="university">
+        </label>
+        <label class="field">
+          <span>Motto</span>
+          <input type="text" id="motto">
+        </label>
+      </div>
+      <label class="field">
+        <span>Department</span>
+        <input type="text" id="department" list="deptList" placeholder="Department name">
+        <datalist id="deptList">
+          <option value="Computer Science and Engineering"></option>
+          <option value="Electrical and Electronic Engineering"></option>
+          <option value="Electronics and Communication Engineering"></option>
+          <option value="Civil Engineering"></option>
+          <option value="Mechanical Engineering"></option>
+          <option value="Textile Engineering"></option>
+          <option value="Business Administration"></option>
+          <option value="English"></option>
+          <option value="Bangla"></option>
+          <option value="Law"></option>
+          <option value="Pharmacy"></option>
+          <option value="Public Health"></option>
+        </datalist>
+      </label>
+      <div class="grid3">
+        <label class="field">
+          <span>Semester</span>
+          <input type="text" id="semester" list="semList" placeholder="e.g. 6th">
+          <datalist id="semList">
+            <option value="1st"></option><option value="2nd"></option><option value="3rd"></option>
+            <option value="4th"></option><option value="5th"></option><option value="6th"></option>
+            <option value="7th"></option><option value="8th"></option><option value="9th"></option>
+            <option value="10th"></option><option value="11th"></option><option value="12th"></option>
+          </datalist>
+        </label>
+        <label class="field">
+          <span>Section</span>
+          <input type="text" id="section" placeholder="e.g. A">
+        </label>
+        <label class="field">
+          <span>Batch / Session</span>
+          <input type="text" id="batch" placeholder="Optional">
+        </label>
+      </div>
+    </section>
+
+    <section class="fsection">
+      <h2><span class="step">4</span> Submitted To</h2>
+      <label class="field">
+        <span>Teacher Name</span>
+        <input type="text" id="toName" placeholder="e.g. Dr. Teacher Name">
+      </label>
+      <div class="grid2">
+        <label class="field">
+          <span>Designation</span>
+          <input type="text" id="toDesignation" list="desigList" placeholder="e.g. Lecturer">
+          <datalist id="desigList">
+            <option value="Lecturer"></option>
+            <option value="Senior Lecturer"></option>
+            <option value="Assistant Professor"></option>
+            <option value="Associate Professor"></option>
+            <option value="Professor"></option>
+            <option value="Head of the Department"></option>
+            <option value="Course Instructor"></option>
+            <option value="Lab Instructor"></option>
+            <option value="Adjunct Faculty"></option>
+          </datalist>
+        </label>
+        <label class="field">
+          <span>Department</span>
+          <input type="text" id="toDepartment" placeholder="Same as above if empty">
+        </label>
+      </div>
+      <label class="field">
+        <span>University</span>
+        <input type="text" id="toUniversity" placeholder="Northern University Bangladesh">
+      </label>
+    </section>
+
+    <section class="fsection">
+      <h2><span class="step">5</span> Submitted By</h2>
+      <div class="segmented" id="modeToggle">
+        <button type="button" data-mode="individual" class="active">Individual</button>
+        <button type="button" data-mode="group">Group</button>
+      </div>
+
+      <div id="individualFields">
+        <div class="grid2">
+          <label class="field">
+            <span>Student Name</span>
+            <input type="text" id="byName" placeholder="Your full name">
+          </label>
+          <label class="field">
+            <span>Student ID</span>
+            <input type="text" id="byId" placeholder="e.g. CSE 22103000">
+          </label>
+        </div>
+        <p class="hint">Department, semester ar section uporer Academic Info theke asbe.</p>
+      </div>
+
+      <div id="groupFields" hidden>
+        <label class="field">
+          <span>Group Name / No.</span>
+          <input type="text" id="groupName" placeholder="e.g. Group 03">
+        </label>
+        <div id="memberList"></div>
+        <button type="button" class="btn btn-outline" id="addMember">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          Add Member
+        </button>
+        <p class="hint">Department, semester ar section sob member-er jonno same — uporer Academic Info theke asbe. Shudhu name ar ID alada.</p>
+      </div>
+    </section>
+
+    <section class="fsection">
+      <h2><span class="step">6</span> Submission Date</h2>
+      <div class="grid2">
+        <label class="field">
+          <span>Date (default: today)</span>
+          <input type="date" id="submissionDate">
+        </label>
+        <label class="field">
+          <span>Date Format</span>
+          <select id="dateFormat">
+            <option value="long">22 December 2026</option>
+            <option value="short">22 Dec 2026</option>
+            <option value="numeric">22/12/2026</option>
+          </select>
+        </label>
+      </div>
+      <div class="check-row">
+        <label class="check"><input type="checkbox" id="showMotto" checked> Show motto</label>
+        <label class="check"><input type="checkbox" id="showCourse" checked> Show course info</label>
+        <label class="check"><input type="checkbox" id="showBatch" checked> Show batch</label>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-ghost" id="btnClear">Clear All</button>
+      <button type="button" class="btn btn-ghost" id="btnSample">Load Sample</button>
+      <span class="saved-note" id="savedNote">Auto-saved in this browser</span>
+    </div>
+  </form>
+
+  <!-- ===================== PREVIEW ===================== -->
+  <section class="preview-panel" id="previewPanel">
+    <div class="preview-toolbar">
+      <strong>Live Preview · A4</strong>
+      <div class="layout-nav">
+        <button type="button" id="layoutPrev" aria-label="Previous layout">&#8249; Prev</button>
+        <span id="layoutLabel">5 / 18 · Royal Frame</span>
+        <button type="button" id="layoutNext" aria-label="Next layout">Next &#8250;</button>
+      </div>
+      <div class="zoom-controls">
+        <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+        <span id="zoomLabel">Fit</span>
+        <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+        <button type="button" id="zoomFit">Fit</button>
+      </div>
+    </div>
+
+    <div class="preview-scroll" id="previewScroll">
+      <div class="preview-stage" id="previewStage">
+        <!-- Cover page (A4: 794 x 1123) -->
+        <article class="cover" id="cover" data-theme="classic" data-logo="emblem">
+          <div class="cover-frame">
+            <header class="cover-head">
+              <div class="logo-badge">
+                <img id="coverLogo" src="assets/nub-logo.png" alt="University logo">
+              </div>
+              <div class="cover-uni">
+                <h1 id="pUniversity">Northern University Bangladesh</h1>
+                <p class="cover-motto" id="pMotto">Knowledge for Innovation and Change</p>
+              </div>
+              <p class="cover-dept" id="pDepartment">Department of Computer Science and Engineering</p>
+            </header>
+
+            <div class="cover-title-block">
+              <p class="cover-doc-type" id="pDocType">Assignment</p>
+              <p class="cover-doc-no" id="pDocNo">Assignment No: 01</p>
+              <div class="cover-topic">
+                <span class="topic-label">Topic</span>
+                <h2 id="pTopic">Your assignment topic will appear here</h2>
+              </div>
+              <table class="course-table" id="courseTable">
+                <tr id="rowCourseTitle"><th>Course Title</th><td id="pCourseTitle">—</td></tr>
+                <tr id="rowCourseCode"><th>Course Code</th><td id="pCourseCode">—</td></tr>
+              </table>
+            </div>
+
+            <div class="cover-people" id="coverPeople">
+              <section class="person-card" id="toCard">
+                <h3>Submitted To</h3>
+                <p class="person-name" id="pToName">Teacher Name</p>
+                <dl>
+                  <div id="rowToDesignation"><dt>Designation</dt><dd id="pToDesignation">Lecturer</dd></div>
+                  <div><dt>Department</dt><dd id="pToDepartment">Computer Science and Engineering</dd></div>
+                  <div><dt>University</dt><dd id="pToUniversity">Northern University Bangladesh</dd></div>
+                </dl>
+              </section>
+
+              <section class="person-card" id="byCard">
+                <h3>Submitted By</h3>
+                <p class="person-name" id="pByName">Student Name</p>
+                <dl>
+                  <div><dt>Student ID</dt><dd id="pById">—</dd></div>
+                  <div><dt>Department</dt><dd id="pByDepartment">Computer Science and Engineering</dd></div>
+                  <div><dt>Semester</dt><dd id="pBySemester">—</dd></div>
+                  <div><dt>Section</dt><dd id="pBySection">—</dd></div>
+                  <div id="rowByBatch"><dt>Batch</dt><dd id="pByBatch">—</dd></div>
+                </dl>
+              </section>
+
+              <section class="person-card group-card" id="groupCard" hidden>
+                <h3 id="pGroupTitle">Submitted By — Group Members</h3>
+                <p class="group-meta" id="pGroupMeta"></p>
+                <table class="member-table">
+                  <thead><tr><th style="width:52px">SL</th><th>Student Name</th><th style="width:200px">Student ID</th></tr></thead>
+                  <tbody id="pMemberBody"></tbody>
+                </table>
+              </section>
+            </div>
+
+            <footer class="cover-foot">
+              <div class="date-line"></div>
+              <p><span>Date of Submission:</span> <strong id="pDate">22 December 2026</strong></p>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="download-bar">
+      <button type="button" class="btn btn-primary btn-lg" id="btnPdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        Download PDF
+      </button>
+      <button type="button" class="btn btn-secondary btn-lg" id="btnDoc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        Download DOC
+      </button>
+      <button type="button" class="btn btn-outline btn-lg" id="btnPng">PNG</button>
+      <button type="button" class="btn btn-outline btn-lg" id="btnPrint">Print</button>
+    </div>
+    <p class="download-note">PDF print-ready A4. DOC file Word-e khule edit kora jabe.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><strong>NUB Cover Studio</strong> — students-der jonno free tool. Tomar info sudhu tomar browser-ei thake.</p>
+  <p class="foot-small">Student-made tool, not an official university website. University name and logo belong to Northern University Bangladesh.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/html2canvas.min.js"></script>
+<script src="js/vendor/jspdf.umd.min.js"></script>
+<script src="js/logo-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
