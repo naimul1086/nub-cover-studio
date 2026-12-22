@@ -2406,6 +2406,95 @@ body.fs-preview .fs-btn span{display:inline}
 @media print{#topPdfBtn{display:none!important}
   .page-scroll{display:block}}
 
+/* ============================================================
+   Final UX refinement — preview scroll fix, validation,
+   template nav, autosave indicator, keyboard handling.
+   Shell only: 18 cover designs / rendering / export untouched.
+   ============================================================ */
+/* CRITICAL scroll fix: fit mode-e .page-scroll nije scroll
+   container thakle phone-e cover-er upore angul drag korle
+   gesture oi box-ei atke jay (nested overflow:auto +
+   overscroll-behavior:contain trap — fullscreen preview-te
+   reproduce hoyeche). Fit-e overflow:visible mane box scroll
+   container-i na, tai single-finger drag shoja page /
+   fullscreen container scroll kore. Shudhu zoom>1 hole pan-er
+   jonno box scroll container hoy (.is-zoomed, JS fit() bosay). */
+.page-scroll{overflow:visible;overscroll-behavior:auto;touch-action:pan-x pan-y}
+.page-scroll.is-zoomed{overflow:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+#pageScaler,.page-scroll .cover-page,.page-scroll .cover-page *{touch-action:pan-x pan-y}
+.page-scroll .cover-page{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.page-scroll .cover-page img{-webkit-user-drag:none;user-drag:none}
+/* template counter: clear pill (Template 11 / 18) */
+.tpl-nav .tpl-cur span{display:inline-block;margin-top:2px;padding:2px 11px;border-radius:999px;
+  background:var(--accent-soft);color:var(--violet);font-weight:800;white-space:nowrap}
+:root[data-theme="dark"] .tpl-nav .tpl-cur span{color:var(--violet2)}
+/* validation: compact contextual warning + Fix chips */
+.validation-box{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px;
+  padding:10px 12px;border-radius:14px;border:1.5px solid rgba(217,119,6,.45);
+  background:rgba(245,158,11,.13);color:#7c4a03}
+.validation-box[hidden]{display:none}
+.vb-title{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;
+  flex:1 1 190px;min-width:0;line-height:1.4}
+.vb-icon{flex:none;width:19px;height:19px;border-radius:50%;background:#d97706;color:#fff;
+  display:grid;place-items:center;font-size:12px;font-weight:900}
+.vb-chip{min-height:40px;padding:7px 12px;border-radius:999px;border:1.5px solid rgba(217,119,6,.55);
+  background:#fff;color:#7c4a03;font-size:12.5px;font-weight:800;white-space:nowrap}
+.vb-chip:hover{box-shadow:0 4px 12px rgba(217,119,6,.25)}
+:root[data-theme="dark"] .validation-box{background:rgba(245,158,11,.15);
+  border-color:rgba(251,191,36,.42);color:#fde68a}
+:root[data-theme="dark"] .vb-chip{background:rgba(0,0,0,.28);color:#fde68a;
+  border-color:rgba(251,191,36,.5)}
+.field-invalid{border-color:#d97706!important;
+  box-shadow:0 0 0 3px rgba(217,119,6,.20)!important}
+:root[data-theme="dark"] .field-invalid{border-color:#fbbf24!important;
+  box-shadow:0 0 0 3px rgba(251,191,36,.22)!important}
+/* step warning tip: tappable pill, relevant step-e niye jay */
+.step-progress .sp-tip{display:inline-flex;align-items:center;gap:6px;margin-top:7px;
+  padding:7px 12px;min-height:38px;border-radius:999px;text-align:left;
+  border:1.5px solid rgba(217,119,6,.5);background:rgba(245,158,11,.14);
+  color:#7c4a03;font-size:12.5px;font-weight:800;line-height:1.35}
+.step-progress .sp-tip[hidden]{display:none}
+:root[data-theme="dark"] .step-progress .sp-tip{color:#fde68a;
+  border-color:rgba(251,191,36,.45);background:rgba(245,158,11,.16)}
+/* autosave indicator (subtle) */
+.save-indicator{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.save-indicator:empty{display:none}
+.save-indicator::before{content:"\25CF ";color:var(--green);font-size:8px;vertical-align:2px}
+.autosave-note{font-size:12px;color:var(--muted);margin:9px 2px 0;line-height:1.55}
+#resetSavedBtn{color:#b3261e;border-color:rgba(179,38,30,.45);background:transparent}
+:root[data-theme="dark"] #resetSavedBtn{color:#ff9d9d;border-color:rgba(255,157,157,.42)}
+/* keyboard: focused field sticky bar-er niche dhakbe na */
+.field input,.field select,.field textarea,.member input{
+  scroll-margin-top:96px;scroll-margin-bottom:132px}
+@media(max-width:768px){
+  body.kb-open .bottom-bar{display:none!important}
+  body.kb-open .layout{padding-bottom:26px}
+  /* A: fixed export sheet + bottom bar cover/help dhakbe na —
+     preview container-er niche jotheshto faka, puro A4 scroll kore dekha jabe */
+  body[data-step="7"] .layout{padding-bottom:calc(258px +
+    max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body[data-step="7"]:not(.fs-preview) .preview-col{padding-bottom:16px}
+  #saveIndicatorPreview{display:none}
+  .step-progress .sp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;column-gap:9px}
+  .step-progress .sp-tip{grid-column:1/-1;justify-self:start}
+  .zoom button{width:44px;height:44px}
+  .fs-btn{min-height:44px}
+  .step-dots button{height:40px}
+  /* C: mobile template nav — name + counter ek line-e,
+     Prev Template / Next Template soman boro button */
+  .tpl-nav{flex-wrap:wrap;gap:7px}
+  .tpl-nav .tpl-cur{order:-1;flex:1 1 100%;display:flex;align-items:center;
+    justify-content:center;gap:8px;flex-wrap:wrap}
+  .tpl-nav .tpl-cur b{display:inline}
+  .tpl-nav .tpl-cur span{margin-top:0}
+  .tpl-nav button{flex:1 1 0;justify-content:center;min-height:48px}
+}
+/* fullscreen clean + niche safe faka */
+body.fs-preview .preview-col{padding-bottom:calc(30px +
+  max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media print{.validation-box,.save-indicator{display:none!important}}
 </style>
 </head>
 <body data-view="edit">
@@ -2452,7 +2541,7 @@ body.fs-preview .fs-btn span{display:inline}
 </nav>
 
 <div class="step-progress" id="stepProgress">
-  <div class="sp-row"><span class="sp-text" id="stepProgressText">Step 1 of 7</span><span class="sp-tip" id="stepTip" aria-live="polite"></span></div>
+  <div class="sp-row"><span class="sp-text" id="stepProgressText">Step 1 of 7</span><span class="save-indicator" id="saveIndicatorStep" aria-live="polite"></span><button type="button" class="sp-tip" id="stepTip" aria-live="polite" hidden></button></div>
   <div class="sp-bar" aria-hidden="true"><i id="stepBarFill"></i></div>
   <div class="step-dots" id="stepDots"></div>
 </div>
@@ -2787,6 +2876,8 @@ body.fs-preview .fs-btn span{display:inline}
         <button type="button" class="btn small" id="sampleBtn">Fill sample data</button>
         <button type="button" class="btn small" id="clearBtn">Clear all fields</button>
       </div>
+      <button type="button" class="btn small" id="resetSavedBtn" style="width:100%;margin-top:10px">Reset saved work</button>
+      <p class="autosave-note">Your progress is saved automatically on this device only — nothing is uploaded.</p>
     </section>
   </div>
 
@@ -2795,6 +2886,7 @@ body.fs-preview .fs-btn span{display:inline}
     <div class="preview-head">
       <h2>A4 Cover Preview</h2>
       <span class="live">LIVE</span>
+      <span class="save-indicator" id="saveIndicatorPreview" aria-live="polite"></span>
       <div class="zoom">
         <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
         <span class="zval" id="zoomVal">Fit</span>
@@ -2806,11 +2898,11 @@ body.fs-preview .fs-btn span{display:inline}
       </button>
     </div>
     <div class="tpl-nav" aria-label="Template navigation">
-      <button type="button" id="tplPrev" aria-label="Previous template">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Prev
+      <button type="button" id="tplPrev" aria-label="Previous template" title="Previous template">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span id="tplPrevLbl">Prev Template</span>
       </button>
       <div class="tpl-cur" aria-live="polite"><b id="tplNavName">Royal Frame</b><span id="tplNavCount">Template 5 / 18</span></div>
-      <button type="button" id="tplNext" aria-label="Next template"><span id="tplNextLbl">Next Template</span>
+      <button type="button" id="tplNext" aria-label="Next template" title="Next template"><span id="tplNextLbl">Next Template</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
@@ -2900,6 +2992,7 @@ body.fs-preview .fs-btn span{display:inline}
       </div>
     </div>
 
+    <div class="validation-box" id="validationBox" hidden role="status"></div>
     <div class="export-sheet-head" id="exportSheetHead"><b id="exportHeadTitle">Preview &amp; export</b><span id="exportHeadSub">PDF matches the design · DOC is editable · PNG is an image</span></div>
     <div class="download-bar">
       <button type="button" class="btn green" id="dlPdf" aria-label="Download PDF">
@@ -3133,6 +3226,10 @@ var I18N={
 "Template navigation":"টেমপ্লেট নেভিগেশন",
 "Previous template":"আগের টেমপ্লেট",
 "Prev":"আগের",
+"Prev Template":"আগের টেমপ্লেট",
+"Reset saved work":"সংরক্ষিত কাজ রিসেট করুন",
+"Your progress is saved automatically on this device only — nothing is uploaded.":"আপনার কাজ এই ডিভাইসেই স্বয়ংক্রিয়ভাবে সংরক্ষিত হয় — কোথাও আপলোড হয় না।",
+"Could not create the DOC — please try again.":"ডক তৈরি করা যায়নি — আবার চেষ্টা করুন।",
 "Next template":"পরের টেমপ্লেট",
 "Next Template":"পরের টেমপ্লেট",
 "Fit width":"প্রস্থ অনুযায়ী",
@@ -3860,6 +3957,7 @@ function availablePreviewHeight(padT,padB){
       outerH(document.querySelector(".download-bar"))+
       outerH(document.querySelector(".export-sheet-head"))+padT+padB+16;
   }
+  reserve+=outerH(document.getElementById("validationBox"));
   return Math.max(240,vh-reserve);
 }
 function fit(){
@@ -3900,6 +3998,9 @@ function fit(){
   scrollBox.style.maxHeight=(fitWidth&&state.zoom<=1)?"none":
     Math.ceil(availH+padT+padB+2)+"px";
   scrollBox.style.cursor=state.zoom>1?"grab":"";
+  /* fit-e box scroll container na (cover-e angul drag = page scroll);
+     zoom>1 holei pan-er jonno scroll container */
+  scrollBox.classList.toggle("is-zoomed",state.zoom>1);
   page.style.transform="scale("+(w/794)+")";
   $("zoomVal").textContent=state.zoom===1?
     T(fitWidth?"Fit width":"Fit"):Math.round(state.zoom*100)+"%";
@@ -4210,8 +4311,19 @@ function busy(btns,on){
   btns.forEach(function(b){if(b)b.disabled=on});
 }
 var pdfBtns=[$("dlPdf"),$("topPdfBtn"),$("barPdf")];
+/* double-tap / double submission guard: ekbare ekta-i export cholbe,
+   sob export button disable thakbe; success message file toiri
+   howar porei (showExport) ashe */
+var exportBusy=false;
+var allExportBtns=[$("dlPdf"),$("dlDoc"),$("dlPng"),$("topPdfBtn"),$("topDocBtn"),$("barPdf")];
+function beginExport(){
+  if(exportBusy)return false;
+  exportBusy=true;busy(allExportBtns,true);return true;
+}
+function endExport(){exportBusy=false;busy(allExportBtns,false)}
 function downloadPdf(){
-  busy(pdfBtns,true);toast("Generating PDF…");
+  if(!beginExport())return;
+  toast("Generating PDF…");
   renderCanvas().then(function(canvas){
     var jsPDF=window.jspdf&&window.jspdf.jsPDF;
     if(!jsPDF)throw new Error("The PDF library could not load — check your internet and try again.");
@@ -4220,9 +4332,10 @@ function downloadPdf(){
     pdf.addImage(imgData,"JPEG",0,0,210,297,undefined,"FAST");
     showExport(pdf.output("blob"),fileBase()+".pdf","PDF",imgData);
   }).catch(function(e){toast(e.message||"Something went wrong while creating the PDF — please try again.")})
-    .then(function(){busy(pdfBtns,false)});
+    .then(function(){endExport()});
 }
 function downloadPng(){
+  if(!beginExport())return;
   toast("Generating PNG…");
   var preview=null;
   renderCanvas().then(function(canvas){
@@ -4231,7 +4344,8 @@ function downloadPng(){
       canvas.toBlob(function(b){b?resolve(b):reject(new Error("Could not create the PNG."))},"image/png");
     });
   }).then(function(b){showExport(b,fileBase()+".png","PNG",preview)})
-    .catch(function(e){toast(e.message||"Something went wrong while creating the PNG — please try again.")});
+    .catch(function(e){toast(e.message||"Something went wrong while creating the PNG — please try again.")})
+    .then(function(){endExport()});
 }
 pdfBtns.forEach(function(b){b.addEventListener("click",downloadPdf)});
 $("dlPng").addEventListener("click",downloadPng);
@@ -4247,6 +4361,7 @@ function logoDataUrl(){
     .catch(function(){return null});
 }
 function downloadDoc(){
+  if(!beginExport())return;
   toast("Generating DOC…");
   logoDataUrl().then(function(logo){
     var cs=getComputedStyle(page);
@@ -4324,7 +4439,8 @@ function downloadDoc(){
       "<p style='font-size:15pt;color:#111111'><b>"+esc(fmtDate($("subDate").value))+"</b></p></div>"+
       "</body></html>";
     showExport(new Blob(["\ufeff"+html],{type:"application/msword"}),fileBase()+".doc","DOC");
-  });
+  }).catch(function(){toast("Could not create the DOC — please try again.")})
+    .then(function(){endExport()});
 }
 $("dlDoc").addEventListener("click",downloadDoc);
 $("topDocBtn").addEventListener("click",downloadDoc);
@@ -4473,7 +4589,13 @@ var L={
   exportTitle:"Preview & export",
   exportSub:"PDF matches the design · DOC is editable · PNG is an image",
   tipTopic:"Tip: the topic is empty — add it in the Document step.",
-  tipName:"Tip: your name is empty — add it in the Student step."},
+  tipName:"Tip: your name is empty — add it in the Student step.",
+  warnTitle:"A few fields are still empty — tap one to fix it:",
+  fix:"Fix",saving:"Saving…",saved:"Saved on this device",restored:"Restored saved work",
+  fields:{topic:"Topic",uniName:"University name",teacherName:"Teacher name",
+   yourName:"Your name",studentId:"Student ID",memberNames:"Member name",
+   memberIds:"Member ID",date:"Submission date"},
+  tipEmpty:function(label){return label+" is empty — tap to fix it"}},
  bn:{steps:["টেমপ্লেট বেছে নিন","নথির বিবরণ","বিশ্ববিদ্যালয়ের তথ্য","শিক্ষকের তথ্য","শিক্ষার্থীর তথ্য","তারিখ ও অতিরিক্ত বিকল্প","প্রিভিউ ও ডাউনলোড"],
   stepOf:function(a,b){return "ধাপ "+bnNum(a)+" / "+bnNum(b)},
   back:"পেছনে",next:"পরের",pdf:"পিডিএফ",pdfFull:"পিডিএফ ডাউনলোড",
@@ -4499,7 +4621,13 @@ var L={
   exportTitle:"প্রিভিউ ও ডাউনলোড",
   exportSub:"পিডিএফে হুবহু ডিজাইন · ডক সম্পাদনাযোগ্য · পিএনজি ছবি",
   tipTopic:"পরামর্শ: বিষয় খালি আছে — নথির ধাপে বসিয়ে নিন।",
-  tipName:"পরামর্শ: আপনার নাম খালি আছে — শিক্ষার্থীর ধাপে বসিয়ে নিন।"}
+  tipName:"পরামর্শ: আপনার নাম খালি আছে — শিক্ষার্থীর ধাপে বসিয়ে নিন।",
+  warnTitle:"কয়েকটি ঘর এখনও খালি আছে — ঠিক করতে চাপ দিন:",
+  fix:"ঠিক করুন",saving:"সংরক্ষণ হচ্ছে…",saved:"এই ডিভাইসে সংরক্ষিত",restored:"সংরক্ষিত কাজ ফিরিয়ে আনা হয়েছে",
+  fields:{topic:"বিষয়",uniName:"বিশ্ববিদ্যালয়ের নাম",teacherName:"শিক্ষকের নাম",
+   yourName:"আপনার নাম",studentId:"শিক্ষার্থীর আইডি",memberNames:"সদস্যের নাম",
+   memberIds:"সদস্যের আইডি",date:"জমা দেওয়ার তারিখ"},
+  tipEmpty:function(label){return label+" খালি আছে — ঠিক করতে চাপ দিন"}}
 };
 function t(){return L[lang()]}
 
@@ -4583,17 +4711,25 @@ function setStep(n,scroll){
   if(tp)tp.setAttribute("aria-pressed",step===TOTAL?"true":"false");
   expandStep(step);
   refreshStepChrome();
+  hideStepTip();
+  if(step===TOTAL)validationTouched=true;
+  updateValidation();
   if(scroll&&isWizard())window.scrollTo(0,0);
   window.dispatchEvent(new Event("resize"));
   setTimeout(function(){window.dispatchEvent(new Event("resize"))},90);
 }
-$("stepPrev").addEventListener("click",function(){$("stepTip").textContent="";setStep(step-1,true)});
+$("stepPrev").addEventListener("click",function(){setStep(step-1,true)});
 $("stepNext").addEventListener("click",function(){
-  var tip="";
-  if(step===2&&!$("topic").value.trim())tip=t().tipTopic;
-  if(step===5&&$("modeSingle").getAttribute("aria-pressed")==="true"&&!$("byName").value.trim())tip=t().tipName;
+  var cur=step;
+  var miss=missingFields().filter(function(m){return m.step===cur});
+  if(miss.length)validationTouched=true;
   setStep(step+1,true);
-  $("stepTip").textContent=tip;
+  if(miss.length)showStepTip(miss[0]);
+});
+$("stepTip").addEventListener("click",function(){
+  var el=$("stepTip"),targetStep=+el.dataset.step||1,focusId=el.dataset.focus||null;
+  hideStepTip();
+  goToField(targetStep,focusId,null);
 });
 /* keep wizard in sync if the old tab/bar controls are used */
 $("tabPreview").addEventListener("click",function(){if(isWizard())setStep(7,true)});
@@ -4773,14 +4909,234 @@ function applyNewLang(){
   $("welcomeGuideSummary").textContent=c.guide;
   $("welcomeGuideList").innerHTML=c.guideItems.map(function(x){return "<li>"+x+"</li>"}).join("");
   refreshStepChrome();
+  updateValidation();
+  setSaveIndicator(saveState);
   if(!tourCard.hidden)renderTour();
 }
 $("langEn").addEventListener("click",applyNewLang);
 $("langBn").addEventListener("click",applyNewLang);
 
+
+/* ----- validation UX: compact warning + tap-to-fix chips ----- */
+var validationTouched=false;
+function missingFields(){
+  var m=[];
+  function v(id){var e=$(id);return e?e.value.trim():""}
+  if(!v("topic"))m.push({key:"topic",step:2,focus:"topic"});
+  if(!v("uniName"))m.push({key:"uniName",step:3,focus:"uniName"});
+  if(!v("toName"))m.push({key:"teacherName",step:4,focus:"toName"});
+  if($("modeGroup").getAttribute("aria-pressed")==="true"){
+    var nameEl=null,idEl=null;
+    document.querySelectorAll("#memberList .member").forEach(function(r){
+      var ins=r.querySelectorAll("input");
+      if(ins[0]&&!ins[0].value.trim()&&!nameEl)nameEl=ins[0];
+      if(ins[1]&&!ins[1].value.trim()&&!idEl)idEl=ins[1];
+    });
+    if(nameEl)m.push({key:"memberNames",step:5,focusEl:nameEl});
+    if(idEl)m.push({key:"memberIds",step:5,focusEl:idEl});
+  }else{
+    if(!v("byName"))m.push({key:"yourName",step:5,focus:"byName"});
+    if(!v("byId"))m.push({key:"studentId",step:5,focus:"byId"});
+  }
+  if(!$("subDate").value)m.push({key:"date",step:6,focus:"subDate"});
+  return m;
+}
+function goToField(stepNo,focusId,focusEl){
+  if(isWizard())setStep(stepNo,true);else expandStep(stepNo);
+  setTimeout(function(){
+    var el=focusEl||(focusId?$(focusId):null);
+    if(!el)return;
+    el.scrollIntoView({block:"center",behavior:"smooth"});
+    try{el.focus({preventScroll:true})}catch(e){el.focus()}
+  },isWizard()?160:70);
+}
+function updateValidation(){
+  var box=$("validationBox");if(!box)return;
+  var miss=missingFields(),wasHidden=box.hidden,c=t();
+  document.querySelectorAll(".controls-col .field-invalid").forEach(function(el){
+    el.classList.remove("field-invalid");el.removeAttribute("aria-invalid");});
+  if(!miss.length){box.hidden=true;box.innerHTML="";}
+  else{
+    box.hidden=false;
+    box.innerHTML='<span class="vb-title"><span class="vb-icon" aria-hidden="true">!</span>'+
+      c.warnTitle+'</span>'+miss.slice(0,6).map(function(m){
+        return '<button type="button" class="vb-chip" data-key="'+m.key+'" title="'+
+          c.fix+': '+c.fields[m.key]+'">'+c.fields[m.key]+' ›</button>';
+      }).join("");
+    if(validationTouched)miss.forEach(function(m){
+      var el=m.focusEl||(m.focus?$(m.focus):null);
+      if(el){el.classList.add("field-invalid");el.setAttribute("aria-invalid","true");}
+    });
+  }
+  if(wasHidden!==box.hidden)window.dispatchEvent(new Event("resize"));
+}
+$("validationBox").addEventListener("click",function(e){
+  var chip=e.target.closest?e.target.closest(".vb-chip"):null;
+  if(!chip)return;
+  var m=missingFields().filter(function(x){return x.key===chip.dataset.key})[0];
+  if(m)goToField(m.step,m.focus||null,m.focusEl||null);
+});
+function showStepTip(m){
+  var el=$("stepTip");if(!el)return;
+  el.textContent="! "+t().tipEmpty(t().fields[m.key]);
+  el.dataset.step=m.step;el.dataset.focus=m.focus||"";
+  el.hidden=false;
+}
+function hideStepTip(){var el=$("stepTip");if(el){el.hidden=true;el.textContent="";}}
+var validationTimer=null;
+function scheduleValidation(){
+  clearTimeout(validationTimer);
+  validationTimer=setTimeout(updateValidation,180);
+}
+
+/* ----- autosave: form progress ei device-ei save, refresh-e restore.
+   Custom logo file save hoy na; reset button-e sob muche jay. ----- */
+var SAVE_KEY="nubCoverStudioAutosaveV1";
+var saveTimer=null,saveState="",suppressSave=false;
+function setSaveIndicator(stateKey){
+  saveState=stateKey||"";
+  var txt=saveState?t()[saveState]:"";
+  ["saveIndicatorStep","saveIndicatorPreview"].forEach(function(id){
+    var e=$(id);if(e)e.textContent=txt;});
+}
+function pressedVal(sel,attr){
+  var el=document.querySelector(sel+'[aria-pressed="true"]');
+  return el?el.getAttribute(attr):null;
+}
+function collectSave(){
+  var fields={};
+  document.querySelectorAll(
+    ".controls-col input[id],.controls-col select[id],.controls-col textarea[id]"
+  ).forEach(function(el){if(el.type!=="file")fields[el.id]=el.value;});
+  var members=[];
+  document.querySelectorAll("#memberList .member").forEach(function(r){
+    var ins=r.querySelectorAll("input");
+    members.push({name:ins[0]?ins[0].value:"",id:ins[1]?ins[1].value:""});
+  });
+  return {v:1,at:Date.now(),fields:fields,members:members,
+    template:pressedVal(".tpl-card","data-tpl"),
+    logo:pressedVal(".logo-card","data-logo"),
+    mode:$("modeGroup").getAttribute("aria-pressed")==="true"?"group":"single",
+    toggles:["tglCourse","tglTagline","tglDept","tglWatermark","tglSign"].map(
+      function(id){return $(id).getAttribute("aria-pressed")==="true"}),
+    accent:pressedVal("#accentSwatches .swatch","data-name"),
+    tint:pressedVal("#tintSwatches .swatch","data-name"),
+    dateAlign:pressedVal("[data-date-align]","data-date-align")};
+}
+function scheduleSave(){
+  if(suppressSave)return;
+  setSaveIndicator("saving");
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    try{localStorage.setItem(SAVE_KEY,JSON.stringify(collectSave()));
+      setSaveIndicator("saved");}
+    catch(e){setSaveIndicator("");}
+  },450);
+}
+function restoreSave(){
+  var raw=null;
+  try{raw=localStorage.getItem(SAVE_KEY)}catch(e){}
+  if(!raw)return false;
+  var s=null;try{s=JSON.parse(raw)}catch(e){}
+  if(!s||s.v!==1)return false;
+  suppressSave=true;
+  Object.keys(s.fields||{}).forEach(function(id){
+    var el=$(id);if(el&&el.type!=="file")el.value=s.fields[id];});
+  if(s.fields&&s.fields.docType)
+    $("customTypeWrap").hidden=s.fields.docType!=="__custom";
+  $(s.mode==="group"?"modeGroup":"modeSingle").click();
+  var savedMembers=Array.isArray(s.members)?s.members:[],guard=0;
+  while(document.querySelectorAll("#memberList .member").length<savedMembers.length&&guard++<12)
+    $("addMemberBtn").click();
+  guard=0;
+  while(document.querySelectorAll("#memberList .member").length>
+        Math.max(2,savedMembers.length)&&guard++<12){
+    var dels=document.querySelectorAll("#memberList .member .del");
+    if(!dels.length)break;dels[dels.length-1].click();
+  }
+  document.querySelectorAll("#memberList .member").forEach(function(r,i){
+    var ins=r.querySelectorAll("input"),m=savedMembers[i]||{name:"",id:""};
+    if(ins[0]){ins[0].value=m.name||"";
+      ins[0].dispatchEvent(new Event("input",{bubbles:true}));}
+    if(ins[1]){ins[1].value=m.id||"";
+      ins[1].dispatchEvent(new Event("input",{bubbles:true}));}
+  });
+  if(s.logo){var lc=document.querySelector('.logo-card[data-logo="'+s.logo+'"]');
+    if(lc)lc.click();}
+  ["tglCourse","tglTagline","tglDept","tglWatermark","tglSign"].forEach(function(id,i){
+    var el=$(id);
+    if(el&&s.toggles&&(el.getAttribute("aria-pressed")==="true")!==!!s.toggles[i])el.click();
+  });
+  if(s.template){var card=document.querySelector('.tpl-card[data-tpl="'+s.template+'"]');
+    if(card)card.click();}
+  ["fontSel","submitStyleSel"].forEach(function(id){
+    $(id).dispatchEvent(new Event("change",{bubbles:true}));});
+  function clickSwatch(boxSel,name){
+    if(!name)return false;
+    var found=null;
+    document.querySelectorAll(boxSel+" .swatch").forEach(function(b){
+      if(b.dataset.name===name)found=b;});
+    if(found)found.click();
+    return !!found;
+  }
+  if(!clickSwatch("#accentSwatches",s.accent)&&s.fields&&s.fields.customAccent)
+    $("customAccent").dispatchEvent(new Event("input",{bubbles:true}));
+  clickSwatch("#tintSwatches",s.tint);
+  if(s.dateAlign){var da=document.querySelector(
+    '[data-date-align="'+s.dateAlign+'"]');if(da)da.click();}
+  ["logoSize","topicSize","uniSize","submitGap","wmOpacity"].forEach(function(id){
+    $(id).dispatchEvent(new Event("input",{bubbles:true}));});
+  $("topic").dispatchEvent(new Event("input",{bubbles:true}));
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  suppressSave=false;
+  setSaveIndicator("restored");
+  updateValidation();
+  return true;
+}
+$("resetSavedBtn").addEventListener("click",function(){
+  suppressSave=true;clearTimeout(saveTimer);
+  try{localStorage.removeItem(SAVE_KEY)}catch(e){}
+  $("clearBtn").click();
+  setSaveIndicator("");
+  updateValidation();
+  setTimeout(function(){suppressSave=false},700);
+});
+document.addEventListener("input",function(e){
+  if(e.target.closest&&e.target.closest(".controls-col")){
+    scheduleSave();scheduleValidation();}
+});
+document.addEventListener("change",function(e){
+  if(e.target.closest&&e.target.closest(".controls-col")){
+    scheduleSave();scheduleValidation();}
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest)return;
+  if(e.target.closest(".download-bar")){
+    validationTouched=true;updateValidation();}
+  if(e.target.closest(".controls-col,.tpl-nav")&&
+     !e.target.closest("#resetSavedBtn")){
+    scheduleSave();scheduleValidation();}
+});
+
+/* ----- virtual keyboard: sticky bottom bar focused field dhakbe na ----- */
+function syncKeyboard(){
+  var vv=window.visualViewport;if(!vv)return;
+  var tag=(document.activeElement&&document.activeElement.tagName)||"";
+  var open=isWizard()&&vv.height<window.innerHeight*0.78&&
+    /INPUT|SELECT|TEXTAREA/.test(tag);
+  document.body.classList.toggle("kb-open",open);
+}
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",syncKeyboard);
+  window.visualViewport.addEventListener("scroll",syncKeyboard);
+}
+document.addEventListener("focusout",function(){setTimeout(syncKeyboard,80)});
+
 /* ----- init ----- */
 applyNewLang();
 setStep(1,false);
+restoreSave();
+updateValidation();
 if(!onboarded())welcome.hidden=false;
 })();
 </script>
