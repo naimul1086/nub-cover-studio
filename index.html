@@ -774,14 +774,19 @@ table.members td.mid{white-space:nowrap;font-weight:400}
    (bam-e Teacher, dan-e Student) date-er thik upore pin hoye
    boshe, date page-er ekdom nichei thake, ar uporer design
    (header/badge/topic/course/Submitted card) ekdom nore na.
-   Jayga kom hole JS (chooseFit) shudhu signature/footer-er
-   gap komiye absorb kore, fit level bump kore design upore
-   tole na. Gap-gula CSS var diye JS control kore. */
-.cover-page.show-sign .c-sign{display:grid;margin-top:auto;padding-top:var(--sign-pad,26px)}
+   --sign-pad holo Submitted card theke underline porjonto
+   MINIMUM faka jayga (sign korar jayga) — free space thakle
+   gap aro boro hoy, kintu kokhonoi ei pad-er niche name na,
+   tai underline design/card-er sathe chipke jay na. Line-er
+   height matro 2px: sign korar faka-ta line-er UPORE thake,
+   niche shudhu label-er choto gap. Jayga kom hole JS
+   (chooseFit) footer/card-er vitorer gap komiye absorb kore,
+   signing faka-ta 48px-er niche namay na. */
+.cover-page.show-sign .c-sign{display:grid;margin-top:auto;padding-top:var(--sign-pad,64px)}
 .c-sign .sig{font-size:14.5px;color:#111}
 .c-sign .sig:last-child{text-align:right}
-.c-sign .sig .line{border-top:1.8px solid #999;width:78%;margin-bottom:7px;
-  height:var(--sign-line,24px)}
+.c-sign .sig .line{border-top:1.8px solid #999;width:78%;margin-bottom:8px;
+  height:var(--sign-line,2px)}
 .c-sign .sig:last-child .line{margin-left:auto}
 .cover-page.show-sign .c-footer{margin-top:0;padding-top:var(--foot-pad,20px)}
 .cover-page.show-sign .c-footer::before{margin-bottom:var(--foot-rmb,12px)}
@@ -1366,7 +1371,7 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-1 .c-topic.xlong{font-size:calc(20.5px*var(--ts,1))}
 .cover-page.fit-1 table.members td{padding-top:6px;padding-bottom:6px}
 .cover-page.fit-1 .shared-info{margin-top:9px}
-.cover-page.fit-1 .c-sign{padding-top:22px}
+.cover-page.fit-1 .c-sign{padding-top:60px}
 .cover-page.fit-1 .submit-grid{margin-top:calc(var(--sgap,42px)*0.8)}
 .cover-page.fit-1 .sbox{padding-top:13px;padding-bottom:11px}
 .cover-page.tpl-dark.fit-1 .sbox{padding-top:0}
@@ -1408,8 +1413,8 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-2 table.members td{padding-top:4.5px;padding-bottom:4.5px}
 .cover-page.fit-2 table.members th{padding-bottom:5px}
 .cover-page.fit-2 .shared-info{margin-top:8px}
-.cover-page.fit-2 .c-sign{padding-top:18px}
-.cover-page.fit-2 .c-sign .sig .line{height:20px}
+.cover-page.fit-2 .c-sign{padding-top:56px}
+.cover-page.fit-2 .c-sign .sig .line{height:2px}
 .cover-page.fit-2 .submit-grid{margin-top:calc(var(--sgap,42px)*0.62)}
 .cover-page.fit-2 .sbox{padding-top:11px;padding-bottom:10px}
 .cover-page.tpl-dark.fit-2 .sbox{padding-top:0}
@@ -1456,8 +1461,8 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-3 table.members td{padding-top:3.5px;padding-bottom:3.5px}
 .cover-page.fit-3 table.members th{padding-bottom:4px;font-size:11.5px}
 .cover-page.fit-3 .shared-info{margin-top:7px}
-.cover-page.fit-3 .c-sign{padding-top:16px}
-.cover-page.fit-3 .c-sign .sig .line{height:18px}
+.cover-page.fit-3 .c-sign{padding-top:52px}
+.cover-page.fit-3 .c-sign .sig .line{height:2px}
 .cover-page.fit-3 .submit-grid{margin-top:calc(var(--sgap,42px)*0.45)}
 .cover-page.fit-3 .sbox{padding-top:9px;padding-bottom:8px}
 .cover-page.tpl-dark.fit-3 .sbox{padding-top:0}
@@ -1504,8 +1509,8 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-4 table.members td{padding-top:2.5px;padding-bottom:2.5px}
 .cover-page.fit-4 table.members th{padding-bottom:3px;font-size:10.5px}
 .cover-page.fit-4 .shared-info{margin-top:6px}
-.cover-page.fit-4 .c-sign{padding-top:14px}
-.cover-page.fit-4 .c-sign .sig .line{height:16px}
+.cover-page.fit-4 .c-sign{padding-top:48px}
+.cover-page.fit-4 .c-sign .sig .line{height:2px}
 .cover-page.fit-4 .submit-grid{margin-top:calc(var(--sgap,42px)*0.3)}
 .cover-page.fit-4 .sbox{padding-top:7px;padding-bottom:6px}
 .cover-page.tpl-dark.fit-4 .sbox{padding-top:0}
@@ -1808,13 +1813,15 @@ table.members td{overflow-wrap:break-word}
    Signature pinning — sob template/fit level-er pore, tai
    --sign-pad/--foot-pad var-gulai final. Signature date-er
    thik upore, 2 pashe; uporer design-er position bodlay na.
+   --sign-pad (64→48px fit onujayi) card theke underline
+   porjonto minimum signing faka — free space thakle aro beshi.
    sign-tight: jayga khub kom hole Submitted card-er vitore
    gap halka kome (card-er uporer position ek-i thake), jate
    signature-er jonno fit level bump kore puro design upore
    uthe na jay. Extreme group content-ei shudhu fit level bare.
    ============================================================ */
-.cover-page.show-sign .cover-inner .c-sign{padding-top:var(--sign-pad,26px)}
-.cover-page.show-sign .cover-inner .c-sign .sig .line{height:var(--sign-line,24px)}
+.cover-page.show-sign .cover-inner .c-sign{padding-top:var(--sign-pad,64px)}
+.cover-page.show-sign .cover-inner .c-sign .sig .line{height:var(--sign-line,2px)}
 .cover-page.show-sign .cover-inner .c-footer{margin-top:0;padding-top:var(--foot-pad,20px)}
 .cover-page.show-sign .cover-inner .c-footer::before{margin-bottom:var(--foot-rmb,12px)}
 .cover-page.sign-tight .sbox h3{margin-bottom:7px}
@@ -3414,20 +3421,25 @@ function measureCover(clone,excludeSign){
   }
   return{total:total,height:inner.clientHeight};
 }
-/* Signature-er gap base value prottek fit level-e. Signature ON
-   korle fit level signature chara content diyei thik hoy — tai
-   uporer design (header/badge/topic/course/Submitted card)
-   signature OFF-er jaygatei thake, upore uthe jay na. Signature
-   block date-er thik upore free space-e boshe; jayga kom hole
-   age signature/footer-er gap, tarpor card-er vitorer gap
-   (sign-tight) komiye absorb kora hoy. Tateo na atle (extreme
-   group content) tokhon-i fit level bare. */
+/* Signature-er gap base value prottek fit level-e. pad = Submitted
+   card theke underline porjonto minimum signing faka (64→48px):
+   free space thakle margin-top:auto diye gap aro boro hoy, kintu
+   pad kokhonoi 48px-er niche name na — underline design-er sathe
+   chipke jabe na, majhe sign korar moto faka thakbei. line=2px,
+   karon faka-ta line-er upore, niche na. Signature ON korle fit
+   level signature chara content diyei thik hoy — tai uporer design
+   (header/badge/topic/course/Submitted card) signature OFF-er
+   jaygatei thake, upore uthe jay na. Signature block date-er thik
+   upore free space-e boshe; jayga kom hole age footer-er gap,
+   page-er niche padding, card-er vitorer gap (sign-tight) komiye
+   absorb kora hoy, signing faka na komiye. Tateo na atle pad
+   48px porjonto name, tarpor-i (extreme group content) fit bare. */
 var SIGN_BASE=[
-  {pad:26,line:24,foot:20,rmb:12},
-  {pad:22,line:22,foot:16,rmb:10},
-  {pad:18,line:20,foot:13,rmb:9},
-  {pad:16,line:18,foot:10,rmb:7},
-  {pad:14,line:16,foot:8,rmb:6}];
+  {pad:64,line:2,foot:16,rmb:10},
+  {pad:60,line:2,foot:14,rmb:9},
+  {pad:56,line:2,foot:12,rmb:8},
+  {pad:52,line:2,foot:10,rmb:6},
+  {pad:48,line:2,foot:8,rmb:5}];
 function clearSignFit(el){
   ["--sign-pad","--sign-line","--foot-pad","--foot-rmb"].forEach(function(v){
     el.style.removeProperty(v)});
@@ -3475,31 +3487,31 @@ function chooseFit(clone){
     m=measureCover(clone,false);
     var need=m.total-(m.height+1);
     if(showSign&&need>0.5){
-      /* 1) signature/footer gap komao — uporer design thik thake */
-      var steps=[["pad",8],["foot",7],["rmb",4]];
+      /* Signing faka (pad) shobar sheshe kombe, age baki sob —
+         na hole underline abar card-er sathe chipke jabe.
+         1) date footer-er gap komao — uporer design thik thake */
+      var steps=[["foot",6],["rmb",4]];
       for(var si=0;si<steps.length&&need>0.5;si++){
         var key=steps[si][0],cut=Math.min(need,vars[key]-steps[si][1]);
         if(cut>0){vars[key]-=cut;setSignVars(clone,vars);
           m=measureCover(clone,false);need=m.total-(m.height+1);}
       }
-      /* 2) signature lekhar jayga halka komao */
-      if(need>0.5&&vars.line>14){
-        vars.line-=Math.min(need,vars.line-14);setSignVars(clone,vars);
-        m=measureCover(clone,false);need=m.total-(m.height+1);}
-      /* 3) page-er niche padding halka komao (date vitorei thake) */
+      /* 2) page-er niche padding halka komao (date vitorei thake) */
       if(need>0.5){
         var inn=clone.querySelector(".cover-inner");
         var basePb=parseFloat(getComputedStyle(inn).paddingBottom)||0;
-        var cutPb=Math.min(need,8,Math.max(0,basePb-24));
+        var cutPb=Math.min(need,10,Math.max(0,basePb-24));
         if(cutPb>0){inn.style.paddingBottom=(basePb-cutPb)+"px";
           m=measureCover(clone,false);need=m.total-(m.height+1);}
       }
-      /* 4) Submitted card-er vitorer gap halka komao (card-er
+      /* 3) Submitted card-er vitorer gap halka komao (card-er
          uporer position bodlay na) — shudhu boro proyojone */
       if(need>0.5){clone.classList.add("sign-tight");
         m=measureCover(clone,false);need=m.total-(m.height+1);}
-      if(need>0.5&&vars.line>10){
-        vars.line-=Math.min(need,vars.line-10);setSignVars(clone,vars);
+      /* 4) ekhon signing faka 48px porjonto namte pare — er niche
+         na, fit level bump-er age etukui shesh chhar */
+      if(need>0.5&&vars.pad>48){
+        vars.pad-=Math.min(need,vars.pad-48);setSignVars(clone,vars);
         m=measureCover(clone,false);need=m.total-(m.height+1);}
     }
     if(need<=0.5||level>=4)break;
