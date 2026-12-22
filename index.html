@@ -2330,6 +2330,82 @@ body.fs-preview .help{max-width:760px}
 }
 @media print{.more-wrap{display:none!important}}
 
+/* ============================================================
+   Final production polish — mobile first screen, step header,
+   template nav, fit-to-width preview, dark mode, export
+   hierarchy. Shell only: 18 designs/rendering/export untouched.
+   ============================================================ */
+/* desktop export hierarchy: header shortcut removed, the prominent
+   PDF/DOC/PNG toolbar in Preview & export is the single place */
+#topPdfBtn{display:none!important}
+/* template nav visually distinct from wizard Back/Next (gradient):
+   quiet outlined pills on a soft tint */
+.tpl-nav button{background:var(--accent-soft);border:1.5px solid var(--violet);
+  color:var(--violet);white-space:nowrap;box-shadow:none}
+:root[data-theme="dark"] .tpl-nav button{color:var(--violet2)}
+.tpl-nav button:hover{box-shadow:0 6px 16px rgba(109,79,194,.20)}
+/* preview pan: zoomed cover scrollable to every edge (safe center) */
+.page-scroll{display:flex;justify-content:safe center;
+  touch-action:pan-x pan-y;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+#pageScaler{flex:none;max-width:none}
+/* fullscreen readability: sticky controls, minimal padding */
+body.fs-preview .preview-col{padding:10px clamp(8px,2vw,24px)
+  calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.fs-preview .preview-head{position:sticky;top:-10px;z-index:6;
+  padding:10px 2px 8px;margin-bottom:4px;background:var(--bg)}
+body.fs-preview .page-scroll{padding:6px}
+body.fs-preview .fs-btn span{display:inline}
+/* dark mode: solid-enough surfaces + contrast fixes */
+:root[data-theme="dark"] .export-card,
+:root[data-theme="dark"] .tour-card,
+:root[data-theme="dark"] .bottom-bar,
+:root[data-theme="dark"] body[data-step="7"]:not(.fs-preview) .export-sheet{
+  background:linear-gradient(var(--panel),var(--panel)),var(--bg)}
+:root[data-theme="dark"] select option{color:#f2efff;background:#1d1538}
+:root[data-theme="dark"] ::placeholder{color:#9d8fd0;opacity:1}
+:root[data-theme="dark"] .logo-card{background:var(--panel2)}
+:root[data-theme="dark"] .logo-card img{background:#fff;border-radius:8px;padding:3px 6px}
+:root[data-theme="dark"] .logo-card span{color:var(--ink)}
+:root[data-theme="dark"] .member .del{color:#ff9d9d}
+:root[data-theme="dark"] .step-dots button i{background:rgba(196,181,253,.38)}
+:root[data-theme="dark"] .step-dots button.done i{background:var(--violet2)}
+:root[data-theme="dark"] .toast{background:#241a4a;border:1px solid var(--line);color:#f2efff}
+:root[data-theme="dark"] .zoom button,
+:root[data-theme="dark"] .fs-btn{background:var(--panel2);color:var(--ink)}
+:root[data-theme="dark"] .field input,
+:root[data-theme="dark"] .field select,
+:root[data-theme="dark"] .field textarea,
+:root[data-theme="dark"] .member input{color:var(--ink)}
+@media(max-width:768px){
+  /* 1. compact first screen: Welcome/Get Started + templates sooner */
+  .layout{padding-top:8px}
+  .step-progress{margin-top:8px;padding:10px 13px 7px}
+  .welcome-card{margin-bottom:11px}
+  /* 2. step heading never truncated; tip sits below it */
+  .step-progress .sp-row{flex-direction:column;align-items:flex-start;gap:2px}
+  .step-progress .sp-text{white-space:normal;overflow:visible;
+    text-overflow:clip;line-height:1.35}
+  .step-progress .sp-tip{display:block}
+  .step-progress .sp-tip:empty{display:none}
+  /* 3. Next Template fits beside Prev + current name at 320px */
+  .tpl-nav{gap:6px}
+  .tpl-nav button{padding:9px 10px;font-size:13px;min-height:46px}
+  .tpl-nav .tpl-cur b{font-size:13px}
+  .tpl-nav .tpl-cur span{font-size:11px}
+}
+@media(max-width:480px){
+  .welcome-card{padding:14px}
+  .welcome-card p{margin-bottom:11px}
+  .welcome-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .welcome-actions .btn{flex:none;width:100%;min-height:46px;
+    padding:9px 8px;font-size:13.5px;white-space:normal;line-height:1.3}
+  .welcome-actions .btn.primary{grid-column:1/-1;font-size:15px;min-height:50px}
+  .welcome-guide{margin-top:11px;padding-top:9px}
+}
+@media print{#topPdfBtn{display:none!important}
+  .page-scroll{display:block}}
+
 </style>
 </head>
 <body data-view="edit">
@@ -2734,7 +2810,7 @@ body.fs-preview .help{max-width:760px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Prev
       </button>
       <div class="tpl-cur" aria-live="polite"><b id="tplNavName">Royal Frame</b><span id="tplNavCount">Template 5 / 18</span></div>
-      <button type="button" id="tplNext" aria-label="Next template">Next
+      <button type="button" id="tplNext" aria-label="Next template"><span id="tplNextLbl">Next Template</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
@@ -3058,6 +3134,8 @@ var I18N={
 "Previous template":"আগের টেমপ্লেট",
 "Prev":"আগের",
 "Next template":"পরের টেমপ্লেট",
+"Next Template":"পরের টেমপ্লেট",
+"Fit width":"প্রস্থ অনুযায়ী",
 "Next":"পরের",
 "Download DOC (editable)":"ডক ডাউনলোড (সম্পাদনাযোগ্য)",
 "(editable)":"(সম্পাদনাযোগ্য)",
@@ -3801,20 +3879,30 @@ function fit(){
     return;
   }
   var availH=availablePreviewHeight(padT,padB);
-  var fitScale=Math.min(avail/794,availH/1123,1);
+  /* Mobile + fullscreen: default Fit to Width — cover puro width-e,
+     lekha boro/readable, A4 ratio exact. Desktop editor-e ager moto
+     puro page (date shoho) ek screen-e fit. */
+  var fitWidth=(window.innerWidth<=768)||
+    document.body.classList.contains("fs-preview");
+  var fitScale=fitWidth?Math.min(avail/794,1.25):
+    Math.min(avail/794,availH/1123,1);
   var scale=fitScale*state.zoom;
   var w=Math.floor(794*scale);
   if(state.zoom<=1){
-    w=Math.min(w,Math.floor(avail),Math.floor(availH*794/1123));
+    w=fitWidth?Math.min(w,Math.floor(avail)):
+      Math.min(w,Math.floor(avail),Math.floor(availH*794/1123));
   }
   w=Math.max(160,w);
   scaler.style.width=w+"px";
   scaler.style.height=Math.ceil(w*1123/794)+"px";
-  /* box-er max-height = fit height + padding: Fit-e scroll hobe na,
-     zoom barale ei height-er vitorei scroll kore dekha jabe */
-  scrollBox.style.maxHeight=Math.ceil(availH+padT+padB+2)+"px";
+  /* Fit to Width-e box cover-er full height ney (page/fs scroll);
+     zoom barale viewport-height box-er vitore pan/scroll hobe */
+  scrollBox.style.maxHeight=(fitWidth&&state.zoom<=1)?"none":
+    Math.ceil(availH+padT+padB+2)+"px";
+  scrollBox.style.cursor=state.zoom>1?"grab":"";
   page.style.transform="scale("+(w/794)+")";
-  $("zoomVal").textContent=state.zoom===1?T("Fit"):Math.round(state.zoom*100)+"%";
+  $("zoomVal").textContent=state.zoom===1?
+    T(fitWidth?"Fit width":"Fit"):Math.round(state.zoom*100)+"%";
 }
 /* box-er width bodlalei abar fit — preview tab-e asha, phone ghuroano,
    browser chrome show/hide, font load: sob khetre cover fit thakbe */
@@ -3838,6 +3926,49 @@ $("zoomIn").addEventListener("click",function(){
   state.zoom=Math.min(2.5,Math.round((state.zoom+0.25)*100)/100);fit()});
 $("zoomOut").addEventListener("click",function(){
   state.zoom=Math.max(0.5,Math.round((state.zoom-0.25)*100)/100);fit()});
+/* intuitive preview zoom/pan: pinch, double-tap/double-click toggle,
+   mouse drag pan when zoomed (touch pan = native scroll in the box) */
+(function(){
+  var pts={},pinchD=0,drag=null,lastTap=0,lastX=0,lastY=0;
+  function dist(){var a=Object.keys(pts).map(function(k){return pts[k]});
+    return a.length<2?0:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+  scrollBox.addEventListener("pointerdown",function(e){
+    pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2){pinchD=dist();drag=null}
+    else if(e.pointerType==="mouse"&&state.zoom>1)
+      drag={x:e.clientX,y:e.clientY,l:scrollBox.scrollLeft,t:scrollBox.scrollTop};
+  });
+  scrollBox.addEventListener("pointermove",function(e){
+    if(!pts[e.pointerId])return;
+    pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    if(Object.keys(pts).length===2&&pinchD>0){
+      var d=dist(),r=d/pinchD;
+      if(r>1.18){$("zoomIn").click();pinchD=d}
+      else if(r<0.85){$("zoomOut").click();pinchD=d}
+    }else if(drag){
+      scrollBox.scrollLeft=drag.l-(e.clientX-drag.x);
+      scrollBox.scrollTop=drag.t-(e.clientY-drag.y);
+    }
+  });
+  function up(e){delete pts[e.pointerId];
+    if(Object.keys(pts).length<2)pinchD=0;drag=null}
+  scrollBox.addEventListener("pointerup",up);
+  scrollBox.addEventListener("pointercancel",up);
+  function toggleZoom(){
+    state.zoom=state.zoom<=1?1.75:1;fit();
+    if(state.zoom>1){scrollBox.scrollLeft=
+      Math.max(0,(scrollBox.scrollWidth-scrollBox.clientWidth)/2)}
+  }
+  scrollBox.addEventListener("dblclick",function(e){
+    e.preventDefault();toggleZoom()});
+  scrollBox.addEventListener("touchend",function(e){
+    if(e.touches.length||e.changedTouches.length!==1)return;
+    var t=e.changedTouches[0],now=Date.now();
+    if(now-lastTap<320&&Math.abs(t.clientX-lastX)<40&&
+       Math.abs(t.clientY-lastY)<40){e.preventDefault();toggleZoom();lastTap=0}
+    else{lastTap=now;lastX=t.clientX;lastY=t.clientY}
+  },{passive:false});
+})();
 window.addEventListener("resize",function(){fit();scheduleThumbs()});
 
 /* ---------- inputs ---------- */
@@ -3950,15 +4081,22 @@ function showExport(blob,name,label,previewDataUrl){
   if(previewDataUrl){$("exportPreviewImg").src=previewDataUrl;pv.hidden=false}
   else{pv.hidden=true;$("exportPreviewImg").removeAttribute("src")}
   $("exportTitle").textContent=label+(state.lang==="bn"?" তৈরি ✓":" ready ✓");
-  $("exportMsg").textContent=exportFile?
-    T("If it does not download on your phone, tap “Share / Save” to save it to Files or Drive — or try the download button below."):
-    T("The download has started. If it does not download, click the button below — or open it in a new tab and save it from there.");
+  /* Share/Save = phone-er share sheet (Files/Drive); Download =
+     browser-e direct download — duita alada kore bola */
+  $("exportMsg").textContent=state.lang==="bn"?
+    (exportFile?
+      "আপনার ফাইল তৈরি। “শেয়ার / সংরক্ষণ করুন” চাপলে ফোনের শেয়ার শিট খুলবে — সেখান থেকে ফাইলস বা ড্রাইভে সংরক্ষণ করুন। “ডাউনলোড করুন” চাপলে ব্রাউজারে সরাসরি ডাউনলোড হবে।":
+      "আপনার ফাইল তৈরি এবং ডাউনলোড শুরু করার চেষ্টা করা হয়েছে। ফাইলটি না পেলে নিচের “ডাউনলোড করুন” বোতাম ব্যবহার করুন, অথবা নতুন ট্যাবে খুলে সেখান থেকে সংরক্ষণ করুন।"):
+    (exportFile?
+      "Your file is ready. “Share / Save” opens your phone's share sheet to save it to Files or Drive. “Download” downloads it directly in the browser.":
+      "Your file is ready and a download was requested. If it does not appear, use the “Download” button below — or open it in a new tab and save it from there.");
   $("exportOverlay").hidden=false;
   /* auto download try — block hole uporer box thekei hobe */
   var a=document.createElement("a");
   a.href=exportUrl;a.download=name;
   document.body.appendChild(a);a.click();a.remove();
-  toast(label+" is ready — if the download does not start, click the button in the box.");
+  toast(state.lang==="bn"?label+" তৈরি ✓ — বাক্স থেকে শেয়ার / সংরক্ষণ বা ডাউনলোড বেছে নিন।":
+    label+" ready ✓ — choose Share / Save or Download in the box.");
 }
 $("exportShare").addEventListener("click",function(){
   if(!exportFile)return;
