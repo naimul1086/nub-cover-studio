@@ -2244,6 +2244,92 @@ body.fs-preview .help{max-width:760px}
 .cover-page .cover-inner .c-logo img{margin-left:auto!important;margin-right:auto!important}
 .cover-page.tpl-split .cover-inner .c-logo{transform:translateX(-55px)}
 
+
+/* ============================================================
+   Final UI polish — gallery, mobile header More menu, export
+   hierarchy, group member cards. Shell only: the 18 cover
+   designs, rendering and export logic are untouched.
+   ============================================================ */
+
+/* export hierarchy: one subtle header shortcut on desktop,
+   the real PDF / DOC / PNG actions live in Preview & export */
+#topDocBtn{display:none!important}
+@media(min-width:641px){
+  #topPdfBtn{background:var(--panel);color:var(--ink);border:1px solid var(--line);
+    box-shadow:inset 0 1px 0 var(--glass-hi);padding:8px 13px;font-size:13px;border-radius:11px}
+}
+.download-bar .btn{min-height:52px;font-size:15.5px}
+.download-bar #dlPdf{flex:1.35 1 0}
+
+/* group member cards: clear heading, labelled fields, Remove */
+.member{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 10px;
+  border:1.5px solid var(--line);border-radius:14px;background:var(--panel2);
+  padding:11px 12px 12px;margin-bottom:11px;align-items:start}
+.member-head{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-width:0}
+.member-title{font-weight:800;font-size:14px;flex:1;min-width:0}
+.member .del{width:auto;height:auto;min-height:38px;padding:7px 12px;border-radius:10px;
+  display:inline-flex;align-items:center;gap:5px;font-size:13px;flex:none}
+.member-field{display:block;min-width:0}
+.member-field>span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.member input{min-height:44px}
+.add-member-btn{width:100%;min-height:50px;border:1.5px dashed var(--violet);
+  color:var(--violet);background:var(--accent-soft);font-size:14.5px;border-radius:13px}
+:root[data-theme="dark"] .add-member-btn{color:var(--violet2)}
+
+/* mobile header More menu (language / theme / Help move inside) */
+.more-wrap{display:none}
+@media(max-width:640px){
+  .more-wrap{display:block;position:relative;flex:none}
+  #moreBtn{width:40px;height:40px;border-radius:11px}
+  .appbar .brand{flex:1 1 auto;min-width:0}
+  .appbar .brand>div{min-width:0}
+  .appbar h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .appbar p.dev-credit{display:block;white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;max-width:none;line-height:1.3;font-size:9.5px;letter-spacing:-.01em}
+  .more-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:85;
+    width:min(262px,calc(100vw - 20px));display:grid;gap:8px;padding:10px;
+    background:linear-gradient(var(--panel),var(--panel)),var(--bg);
+    border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 22px 54px rgba(30,18,80,.30),inset 0 1px 0 var(--glass-hi);
+    backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7)}
+  .more-menu[hidden]{display:none}
+  .more-menu .lang-switch{width:100%}
+  .more-menu .lang-switch button{flex:1;min-height:44px;font-size:13.5px}
+  .more-menu #helpBtn,.more-menu #themeBtn{width:100%;height:48px;min-height:48px;
+    border-radius:12px;justify-content:flex-start;padding:0 14px;gap:11px;font-size:14px;font-weight:700}
+  .more-menu #helpBtn::after{content:"How to use"}
+  .more-menu #themeBtn::after{content:"Dark / Light"}
+  :root[data-lang="bn"] .more-menu #helpBtn::after{content:"ব্যবহারের নিয়ম"}
+  :root[data-lang="bn"] .more-menu #themeBtn::after{content:"ডার্ক / লাইট"}
+}
+
+/* mobile template gallery: 2 large columns, all 18, selected ring kept */
+@media(max-width:768px){
+  .tpl-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .tpl-card{padding:8px 8px 11px;border-radius:14px}
+  .tpl-card .tname{font-size:13.5px;line-height:1.3;min-height:35px;margin-top:9px}
+  .tpl-card .tdesc{display:block;font-size:11.5px;line-height:1.45}
+  .tpl-card .tcheck{width:26px;height:26px;top:14px;right:14px;font-size:15px}
+  /* export lives in the final preview sheet — no sticky PDF shortcut */
+  #barPdf{display:none!important}
+  body[data-step="7"] #stepPrev{flex:1 1 0}
+  .export-sheet .download-bar .btn{min-height:54px;font-size:15px}
+  /* member fields stack full-width for easy editing */
+  .member{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  .member input{font-size:16px;min-height:48px;padding:11px 12px}
+  .member .del{min-height:42px;padding:8px 13px}
+}
+@media(max-width:375px){
+  .tpl-grid{gap:10px}
+  .tpl-card .tname{font-size:13px;min-height:34px}
+  .appbar p.dev-credit{font-size:9px}
+}
+@media(max-width:340px){
+  .appbar p.dev-credit{white-space:normal;overflow:visible;text-overflow:clip}
+}
+@media print{.more-wrap{display:none!important}}
+
 </style>
 </head>
 <body data-view="edit">
@@ -2275,6 +2361,12 @@ body.fs-preview .help{max-width:760px}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
     <span class="lbl">Download PDF</span>
   </button>
+  <div class="more-wrap">
+    <button class="btn icon-btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu" aria-label="More" title="More">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+    </button>
+    <div class="more-menu" id="moreMenu" hidden aria-label="More"></div>
+  </div>
 </header>
 
 <!-- phone-e sticky Edit / Preview tab — preview-te geleo tab hariye jabe na -->
@@ -2572,7 +2664,7 @@ body.fs-preview .help{max-width:760px}
           <input id="groupName" type="text" placeholder="e.g. Group 03 — Team Alpha">
         </div>
         <div id="memberList"></div>
-        <button type="button" class="btn small" id="addMemberBtn" style="width:100%">+ Add member</button>
+        <button type="button" class="btn add-member-btn" id="addMemberBtn">+ Add Member</button>
       </div>
 
       <div class="row3" style="margin-top:14px">
@@ -2939,6 +3031,9 @@ var I18N={
 "Group name / no. (optional)":"দলের নাম / নম্বর (ঐচ্ছিক)",
 "e.g. Group 03 — Team Alpha":"উদাহরণ: দল ০৩ — টিম আলফা",
 "+ Add member":"+ সদস্য যোগ করুন",
+"+ Add Member":"+ সদস্য যোগ করুন",
+"Remove":"বাদ দিন",
+"More":"আরও",
 "Member name":"সদস্যের নাম",
 "Semester":"সেমিস্টার",
 "e.g. 8th / Fall 2026":"উদাহরণ: ৮ম / ফল ২০২৬",
@@ -3078,6 +3173,7 @@ function translateText(str,target){
       return m[1]+" তৈরি — ডাউনলোড শুরু না হলে বাক্সের বোতামে ক্লিক করুন।";
     if(m=s.match(/^Template (\d+) \/ (\d+)$/))
       return "টেমপ্লেট "+bnNum(m[1])+" / "+bnNum(m[2]);
+    if(m=s.match(/^Member (\d+)$/))return "সদস্য "+bnNum(m[1]);
     if(m=s.match(/^Member (\d+) name$/))return "সদস্য "+bnNum(m[1])+"-এর নাম";
     if(m=s.match(/^Member (\d+) ID$/))return "সদস্য "+bnNum(m[1])+"-এর আইডি";
     if(m=s.match(/^Remove member (\d+)$/))return "সদস্য "+bnNum(m[1])+" বাদ দিন";
@@ -3094,12 +3190,12 @@ function translateText(str,target){
   if(m=s.match(/^টেমপ্লেট ([০-৯]+) \/ ([০-৯]+)$/))
     return "Template "+m[1].replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)})+
       " / "+m[2].replace(/[০-৯]/g,function(d){return "০১২৩৪৫৬৭৮৯".indexOf(d)});
-  if(m=s.match(/^সদস্য ([০-৯]+)-এর নাম$/))
-    return "Member "+"০১২৩৪৫৬৭৮৯".indexOf(m[1])+" name";
-  if(m=s.match(/^সদস্য ([০-৯]+)-এর আইডি$/))
-    return "Member "+"০১২৩৪৫৬৭৮৯".indexOf(m[1])+" ID";
-  if(m=s.match(/^সদস্য ([০-৯]+) বাদ দিন$/))
-    return "Remove member "+"০১২৩৪৫৬৭৮৯".indexOf(m[1]);
+  var enNum=function(x){return x.replace(/[০-৯]/g,function(d){
+    return "০১২৩৪৫৬৭৮৯".indexOf(d)})};
+  if(m=s.match(/^সদস্য ([০-৯]+)$/))return "Member "+enNum(m[1]);
+  if(m=s.match(/^সদস্য ([০-৯]+)-এর নাম$/))return "Member "+enNum(m[1])+" name";
+  if(m=s.match(/^সদস্য ([০-৯]+)-এর আইডি$/))return "Member "+enNum(m[1])+" ID";
+  if(m=s.match(/^সদস্য ([০-৯]+) বাদ দিন$/))return "Remove member "+enNum(m[1]);
   if(m=s.match(/^কাস্টম (#[0-9a-fA-F]+)$/))return "Custom "+m[1];
   if(m=s.match(/^(.+) নম্বর$/)){
     var rbase=I18N_REV[m[1]];if(rbase)return rbase+" No";
@@ -3297,10 +3393,13 @@ function renderMemberInputs(){
   var list=$("memberList");list.innerHTML="";
   members.forEach(function(m,i){
     var row=document.createElement("div");row.className="member";
-    row.innerHTML='<span class="no">'+(i+1)+'</span>'+
-      '<input type="text" placeholder="Member name" value="'+esc(m.name)+'" aria-label="Member '+(i+1)+' name">'+
-      '<input type="text" class="mid" placeholder="Student ID" value="'+esc(m.id)+'" aria-label="Member '+(i+1)+' ID">'+
-      '<button type="button" class="del" aria-label="Remove member '+(i+1)+'">×</button>';
+    row.innerHTML='<div class="member-head"><span class="no">'+(i+1)+'</span>'+
+      '<span class="member-title">Member '+(i+1)+'</span>'+
+      '<button type="button" class="del" aria-label="Remove member '+(i+1)+'"><span aria-hidden="true">×</span> Remove</button></div>'+
+      '<label class="member-field"><span>Name</span>'+
+      '<input type="text" placeholder="Member name" value="'+esc(m.name)+'" aria-label="Member '+(i+1)+' name"></label>'+
+      '<label class="member-field"><span>Student ID</span>'+
+      '<input type="text" class="mid" placeholder="Student ID" value="'+esc(m.id)+'" aria-label="Member '+(i+1)+' ID"></label>';
     var inputs=row.querySelectorAll("input");
     inputs[0].addEventListener("input",function(){members[i].name=inputs[0].value;render()});
     inputs[1].addEventListener("input",function(){members[i].id=inputs[1].value;render()});
@@ -3315,6 +3414,8 @@ function renderMemberInputs(){
 $("addMemberBtn").addEventListener("click",function(){
   if(members.length>=10){toast("You can add up to 10 members.");return}
   members.push({name:"",id:""});renderMemberInputs();render();
+  var rows=$("memberList").querySelectorAll(".member input");
+  if(rows.length)rows[rows.length-2].focus();
 });
 
 /* ---------- mode ---------- */
@@ -3762,13 +3863,19 @@ $("sampleBtn").addEventListener("click",function(){
   $("dept").value="Department of Computer Science and Engineering";
   $("toName").value="Dr. Md. Teacher Name";$("toDesig").value="Assistant Professor";
   $("toDept").value="Department of CSE";
+  $("uniName").value="Northern University Bangladesh";
+  $("tagline").value="Knowledge for Innovation and Change";
   $("byName").value="MD. Naimul Islam";$("byId").value="CSE 2100 0000";
+  $("byBatch").value="27th";
   $("semester").value="8th";$("section").value="A";$("byDept").value="CSE";
   members=[{name:"MD. Naimul Islam",id:"CSE 2100 0000"},
            {name:"Member Two Name",id:"CSE 2100 0001"},
            {name:"Member Three Name",id:"CSE 2100 0002"},
            {name:"Member Four Name",id:"CSE 2100 0003"}];
   $("groupName").value="Group 03";$("perfDate").value=$("subDate").value;
+  if(!$("subDate").value){var d=new Date();
+    $("subDate").value=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+    $("perfDate").value=$("subDate").value;}
   renderMemberInputs();render();toast("Sample data added — now replace it with your own information.");
 });
 $("clearBtn").addEventListener("click",function(){
@@ -4206,7 +4313,7 @@ var L={
  en:{steps:["Select Template","Document Details","University Information","Instructor Information","Student Information","Date & Additional Options","Preview & Export"],
   stepOf:function(a,b){return "Step "+a+" of "+b},
   back:"Back",next:"Next",pdf:"PDF",pdfFull:"Download PDF",
-  help:"How to use",fullscreen:"Fullscreen",closeFs:"Close fullscreen",
+  help:"How to use",more:"More",fullscreen:"Fullscreen",closeFs:"Close fullscreen",
   welcomeTitle:"Welcome to NUB Cover Studio",
   welcomeDesc:"Create professional academic cover pages in just a few simple steps.",
   getStarted:"Get Started",explore:"Explore with Sample",skipTutorial:"Skip Tutorial",
@@ -4216,11 +4323,11 @@ var L={
    "<b>Customize</b> — font, colours, logo and signature lines.",
    "<b>Preview</b> — check the full A4 page, zoom or go fullscreen.",
    "<b>Export</b> — download PDF, editable DOC or PNG."],
-  tour:[["Choose a Template","Tap any design to select it. Thumbnails show your own information, and Prev / Next in the preview browses all 18 layouts."],
-   ["Fill in Information","Enter the document, course, student and teacher details. The preview updates live as you type — group work is supported too."],
-   ["Customize Design","Change the font, colours, logo, submit-form style and signature lines here. Every layout keeps its own original design."],
-   ["Preview Your Document","Check the complete A4 cover here. Use zoom or fullscreen to inspect every line before downloading."],
-   ["Export Your Document","Download the PDF for printing or submission, the DOC to edit in Word, or the PNG as an image. If a download is blocked, use Share / Save in the File ready box."]],
+  tour:[["Choose a Template","Tap a design to select it — all 18 layouts, with your own information."],
+   ["Fill in Information","Document, course, student and teacher details. The preview updates live."],
+   ["Customize Design","Font, colours, logo, form style and signature lines."],
+   ["Preview Your Document","Check the full A4 cover. Zoom or go fullscreen to inspect it."],
+   ["Export Your Document","PDF to submit, DOC to edit in Word, PNG as an image."]],
   tourStep:function(a,b){return "Step "+a+" of "+b},
   skip:"Skip",finish:"Finish",done:"Done",
   readyTitle:"You're ready",
@@ -4232,7 +4339,7 @@ var L={
  bn:{steps:["টেমপ্লেট বেছে নিন","নথির বিবরণ","বিশ্ববিদ্যালয়ের তথ্য","শিক্ষকের তথ্য","শিক্ষার্থীর তথ্য","তারিখ ও অতিরিক্ত বিকল্প","প্রিভিউ ও ডাউনলোড"],
   stepOf:function(a,b){return "ধাপ "+bnNum(a)+" / "+bnNum(b)},
   back:"পেছনে",next:"পরের",pdf:"পিডিএফ",pdfFull:"পিডিএফ ডাউনলোড",
-  help:"ব্যবহারের নিয়ম",fullscreen:"পূর্ণ পর্দা",closeFs:"পূর্ণ পর্দা বন্ধ করুন",
+  help:"ব্যবহারের নিয়ম",more:"আরও",fullscreen:"পূর্ণ পর্দা",closeFs:"পূর্ণ পর্দা বন্ধ করুন",
   welcomeTitle:"এনইউবি কভার স্টুডিওতে স্বাগতম",
   welcomeDesc:"মাত্র কয়েকটি সহজ ধাপে পেশাদার অ্যাকাডেমিক কভার পেজ তৈরি করুন।",
   getStarted:"শুরু করুন",explore:"নমুনা দিয়ে দেখুন",skipTutorial:"টিউটোরিয়াল বাদ দিন",
@@ -4242,11 +4349,11 @@ var L={
    "<b>সাজান</b> — ফন্ট, রঙ, লোগো ও স্বাক্ষরের লাইন।",
    "<b>প্রিভিউ দেখুন</b> — পুরো এ৪ পৃষ্ঠা দেখুন, বড় করুন বা পূর্ণ পর্দায় দেখুন।",
    "<b>ডাউনলোড করুন</b> — পিডিএফ, সম্পাদনাযোগ্য ডক বা পিএনজি।"],
-  tour:[["টেমপ্লেট বেছে নিন","যেকোনো ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে। থাম্বনেইলে আপনার নিজের তথ্যই দেখা যায়, আর প্রিভিউর আগের / পরের বোতামে ১৮টি লেআউটই ঘুরে দেখা যায়।"],
-   ["তথ্য বসান","নথি, কোর্স, শিক্ষার্থী ও শিক্ষকের তথ্য বসান। লেখার সঙ্গে সঙ্গে প্রিভিউ বদলাবে — দলগত কাজও করা যায়।"],
-   ["ডিজাইন সাজান","এখান থেকে ফন্ট, রঙ, লোগো, জমা ফর্মের ধরন ও স্বাক্ষরের লাইন বদলান। প্রতিটি লেআউটের আসল ডিজাইন হুবহু থাকবে।"],
-   ["নথির প্রিভিউ দেখুন","এখানে পুরো এ৪ কভার দেখে নিন। ডাউনলোডের আগে বড় করে বা পূর্ণ পর্দায় প্রতিটি লাইন যাচাই করুন।"],
-   ["নথি ডাউনলোড করুন","ছাপা বা জমা দেওয়ার জন্য পিডিএফ, ওয়ার্ডে সম্পাদনার জন্য ডক, অথবা ছবি হিসেবে পিএনজি ডাউনলোড করুন। ডাউনলোড আটকে গেলে ‘ফাইল তৈরি’ বাক্সের শেয়ার / সংরক্ষণ করুন বোতাম ব্যবহার করুন।"]],
+  tour:[["টেমপ্লেট বেছে নিন","ডিজাইনে চাপ দিলেই বেছে নেওয়া হবে — আপনার তথ্যসহ ১৮টি লেআউট।"],
+   ["তথ্য বসান","নথি, কোর্স, শিক্ষার্থী ও শিক্ষকের তথ্য। প্রিভিউ সঙ্গে সঙ্গে বদলাবে।"],
+   ["ডিজাইন সাজান","ফন্ট, রঙ, লোগো, ফর্মের ধরন ও স্বাক্ষরের লাইন।"],
+   ["নথির প্রিভিউ দেখুন","পুরো এ৪ কভার দেখুন। বড় করে বা পূর্ণ পর্দায় যাচাই করুন।"],
+   ["নথি ডাউনলোড করুন","জমার জন্য পিডিএফ, ওয়ার্ডে সম্পাদনার জন্য ডক, ছবি হিসেবে পিএনজি।"]],
   tourStep:function(a,b){return "ধাপ "+bnNum(a)+" / "+bnNum(b)},
   skip:"বাদ দিন",finish:"শেষ করুন",done:"সম্পন্ন",
   readyTitle:"আপনি প্রস্তুত",
@@ -4456,6 +4563,8 @@ $("welcomeSample").addEventListener("click",function(){
   welcome.hidden=true;markOnboarded();
   $("sampleBtn").click();
   if(isWizard())setStep(7,true);
+  else setTimeout(function(){
+    $("previewCol").scrollIntoView({block:"start",behavior:"smooth"})},60);
 });
 $("welcomeSkip").addEventListener("click",function(){
   welcome.hidden=true;markOnboarded();
@@ -4470,11 +4579,50 @@ $("helpBtn").addEventListener("click",function(){
   },60);
 });
 
+/* ----- mobile header More menu: language / Help / theme move
+   inside on small screens, back into the bar on larger ones.
+   The same elements (and ids) are moved, never cloned. ----- */
+var moreBtn=$("moreBtn"),moreMenu=$("moreMenu"),appbar=document.querySelector(".appbar");
+var headerControls=[document.querySelector(".lang-switch"),$("helpBtn"),$("themeBtn")];
+function closeMore(){moreMenu.hidden=true;moreBtn.setAttribute("aria-expanded","false")}
+function placeHeaderControls(){
+  var small=window.matchMedia&&matchMedia("(max-width:640px)").matches;
+  if(small){headerControls.forEach(function(el){
+    if(el.parentNode!==moreMenu)moreMenu.appendChild(el)})}
+  else{if(!moreMenu.hidden)closeMore();headerControls.forEach(function(el){
+    if(el.parentNode!==appbar)appbar.insertBefore(el,$("topDocBtn"))})}
+}
+moreBtn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var open=moreMenu.hidden;
+  moreMenu.hidden=!open;
+  moreBtn.setAttribute("aria-expanded",open?"true":"false");
+});
+document.addEventListener("click",function(e){
+  if(!moreMenu.hidden&&!moreMenu.contains(e.target))closeMore();
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!moreMenu.hidden){closeMore();moreBtn.focus()}
+});
+headerControls.forEach(function(el){
+  el.addEventListener("click",function(){
+    if(window.matchMedia&&matchMedia("(max-width:640px)").matches)closeMore();
+  });
+});
+if(window.matchMedia){
+  var mq=matchMedia("(max-width:640px)");
+  if(mq.addEventListener)mq.addEventListener("change",placeHeaderControls);
+}
+window.addEventListener("resize",placeHeaderControls);
+placeHeaderControls();
+
 /* ----- language for everything added here ----- */
 function applyNewLang(){
   var c=t();
   $("helpBtn").setAttribute("aria-label",c.help);
   $("helpBtn").title=c.help;
+  moreBtn.setAttribute("aria-label",c.more);moreBtn.title=c.more;
+  moreMenu.setAttribute("aria-label",c.more);
   $("fsBtnLbl").textContent=document.body.classList.contains("fs-preview")?c.closeFs:c.fullscreen;
   $("fsBtn").setAttribute("aria-label",document.body.classList.contains("fs-preview")?c.closeFs:c.fullscreen);
   $("exportHeadTitle").textContent=c.exportTitle;
