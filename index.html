@@ -2495,6 +2495,87 @@ body.fs-preview .fs-btn span{display:inline}
 body.fs-preview .preview-col{padding-bottom:calc(30px +
   max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media print{.validation-box,.save-indicator{display:none!important}}
+
+/* ============================================================
+   Final QA refinement — mobile export sheet, validation,
+   template long-text rendering, dark-mode consistency.
+   Cover designs/print colours preserved; only clipping and
+   overlap defects are corrected.
+   ============================================================ */
+/* long cover values wrap instead of being clipped (nowrap +
+   overflow:hidden silently cut long designations, university
+   names and shared group info in every template) */
+.cover-page .sbox .sval{white-space:normal;overflow:visible;
+  overflow-wrap:break-word;line-height:1.32}
+.cover-page.tpl-purple .sbox .sval{text-overflow:clip}
+.cover-page table.members td.mid{white-space:normal;overflow-wrap:anywhere}
+.cover-page .c-badge,.cover-page .c-dept,.cover-page .c-tag{
+  overflow-wrap:break-word}
+/* logo exactly page-centre top in the two asymmetric layouts:
+   Emerald inner padding L84/R72 shifts content +6px, Split
+   L182/R58 shifts +62px (was compensated by only -55px) */
+.cover-page.tpl-emerald .cover-inner .c-logo{transform:translateX(-6px)}
+.cover-page.tpl-split .cover-inner .c-logo{transform:translateX(-62px)}
+
+/* validation: grouped sentences + one Edit action per step,
+   inside the export sheet so it is visible before exporting */
+.validation-box{flex-direction:column;align-items:stretch;gap:8px;
+  margin-top:10px;padding:10px 12px}
+.vb-row{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:8px}
+.vb-msg{min-width:0;font-size:13px;font-weight:700;line-height:1.4}
+.vb-msg .vb-icon{display:inline-grid;vertical-align:-4px;margin-right:6px}
+.vb-edit{min-height:40px;padding:7px 12px;border-radius:999px;flex:none;
+  border:1.5px solid rgba(217,119,6,.6);background:#fff;color:#7c4a03;
+  font-size:12.5px;font-weight:800;white-space:nowrap}
+.vb-edit:hover{box-shadow:0 4px 12px rgba(217,119,6,.25)}
+:root[data-theme="dark"] .vb-edit{background:rgba(0,0,0,.28);color:#fde68a;
+  border-color:rgba(251,191,36,.55)}
+
+/* export sheet collapse control (mobile compact sheet) */
+.export-collapse-btn{display:none}
+@media(max-width:768px){
+  /* compact sheet: title row + buttons only; the explanatory
+     sub-line lives in the help text below the preview */
+  body[data-step="7"]:not(.fs-preview) .export-sheet{
+    bottom:var(--sheet-bottom,calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    padding:9px 11px 11px;border-radius:16px}
+  body[data-step="7"]:not(.fs-preview) .export-sheet-head{
+    align-items:center;flex-wrap:nowrap;gap:8px}
+  body[data-step="7"]:not(.fs-preview) .export-sheet-head #exportHeadSub{display:none}
+  body[data-step="7"]:not(.fs-preview) .export-sheet-head b{
+    flex:1;min-width:0;font-size:13.5px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .export-collapse-btn{display:inline-flex;align-items:center;gap:5px;
+    min-height:38px;padding:6px 11px;border-radius:999px;flex:none;
+    border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);
+    font-size:12px;font-weight:800}
+  .export-collapse-btn svg{width:14px;height:14px;transition:transform .18s ease}
+  .export-sheet.collapsed .export-collapse-btn svg{transform:rotate(180deg)}
+  .export-sheet.collapsed .download-bar,
+  .export-sheet.collapsed .validation-box{display:none!important}
+  body[data-step="7"]:not(.fs-preview) .export-sheet .download-bar{margin-top:8px}
+  body[data-step="7"]:not(.fs-preview) .export-sheet .download-bar .btn{min-height:52px}
+  /* measured reserve (JS --export-reserve = sheet + gap + bottom
+     bar) so the complete A4, validation, help and footer can
+     always be scrolled clear of the fixed sheet — no overlap
+     and no hard-coded dead space, in EN/BN and with shell
+     safe-area padding */
+  body[data-step="7"] .layout{padding-bottom:calc(var(--export-reserve,240px) + 20px)}
+  body[data-step="7"] footer.site{padding-bottom:calc(var(--export-reserve,240px) + 26px)}
+  .vb-row{gap:7px}
+  .vb-msg{font-size:12.5px}
+  .vb-edit{min-height:42px;padding:6px 10px;font-size:12px}
+}
+/* fullscreen: only preview controls + export stay; help text
+   is editing chrome and is hidden for a clean inspection */
+/* extreme-content scale: Royal date stays inside its frame
+   (scaled bottom padding would otherwise shrink below it) */
+.cover-page.tpl-purple.fit-scale .cover-inner{
+  padding-bottom:calc(38px/var(--s,1))}
+body.fs-preview .help{display:none!important}
+body.fs-preview .export-sheet{margin-top:12px}
+@media print{.export-collapse-btn{display:none!important}}
 </style>
 </head>
 <body data-view="edit">
@@ -3673,7 +3754,9 @@ function fitUni(el){
     if(ls)w+=ls*txt.length;
   }
   if(w>avail){
-    el.style.fontSize=Math.max(15,Math.floor(base*avail/w*0.99*10)/10)+"px";
+    /* floor 10.5px: at the old 15px floor a very long university
+       name still overflowed the one-line width and was clipped */
+    el.style.fontSize=Math.max(10.5,Math.floor(base*avail/w*0.99*10)/10)+"px";
   }
 }
 function measureCover(clone,excludeSign){
@@ -3776,7 +3859,9 @@ function chooseFit(clone){
       if(need>0.5){
         var inn=clone.querySelector(".cover-inner");
         var basePb=parseFloat(getComputedStyle(inn).paddingBottom)||0;
-        var cutPb=Math.min(need,10,Math.max(0,basePb-24));
+        /* floor 30px (was 24): below that the date crossed the
+           Royal Frame border (footer bottom 1099 > frame 1097) */
+        var cutPb=Math.min(need,10,Math.max(0,basePb-30));
         if(cutPb>0){inn.style.paddingBottom=(basePb-cutPb)+"px";
           m=measureCover(clone,false);need=m.total-(m.height+1);}
       }
@@ -4352,13 +4437,29 @@ $("dlPng").addEventListener("click",downloadPng);
 
 /* DOC: editable Word version */
 function logoDataUrl(){
+  var srcP;
   if(state.logo==="none")return Promise.resolve(null);
-  if(state.logo==="custom")return Promise.resolve(state.customLogo);
-  return fetch(LOGOS[state.logo]).then(function(r){return r.blob()})
+  if(state.logo==="custom")srcP=Promise.resolve(state.customLogo);
+  else srcP=fetch(LOGOS[state.logo]).then(function(r){return r.blob()})
     .then(function(b){return new Promise(function(res){
       var fr=new FileReader();fr.onload=function(){res(fr.result)};fr.onerror=function(){res(null)};
       fr.readAsDataURL(b)})})
     .catch(function(){return null});
+  /* explicit scaled width/height (fit 430x110, aspect kept) so a
+     very wide/tall custom logo cannot overflow or distort in Word */
+  return srcP.then(function(src){
+    if(!src)return null;
+    return new Promise(function(res){
+      var img=new Image();
+      img.onload=function(){
+        var nw=img.naturalWidth||430,nh=img.naturalHeight||110;
+        var k=Math.min(430/nw,110/nh,1);
+        res({src:src,w:Math.max(1,Math.round(nw*k)),h:Math.max(1,Math.round(nh*k))});
+      };
+      img.onerror=function(){res({src:src,w:150,h:110})};
+      img.src=src;
+    });
+  });
 }
 function downloadDoc(){
   if(!beginExport())return;
@@ -4391,52 +4492,104 @@ function downloadDoc(){
         (val("byBatch")?"<p><b>Batch:</b> "+esc(val("byBatch"))+"</p>":"");
     }else{
       var rows=members.map(function(m,i){
-        return "<tr><td>"+(i+1)+"</td><td>"+esc(m.name.trim()||("Member "+(i+1)+" Name"))+
-          "</td><td>"+esc(m.id.trim()||"ID …………")+"</td></tr>"}).join("");
-      byHtml=(val("groupName")?"<p style='font-size:13pt'>"+esc(val("groupName"))+"</p>":"")+
-        "<table border='1' cellspacing='0' cellpadding='6' style='border-collapse:collapse;width:100%'>"+
-        "<tr><th>#</th><th align='left'>Name</th><th align='left'>ID</th></tr>"+rows+"</table>"+
-        "<p><b>Department:</b> "+esc(bdept||"CSE")+"<br><b>Semester:</b> "+esc(sem||"—")+
-        "<br><b>Section:</b> "+esc(sec||"—")+"</p>";
+        return "<tr><td width='8%'>"+(i+1)+"</td><td width='57%'>"+
+          esc(m.name.trim()||("Member "+(i+1)+" Name"))+
+          "</td><td width='35%'>"+esc(m.id.trim()||"ID …………")+"</td></tr>"}).join("");
+      byHtml=(val("groupName")&&members.length<=6?
+        "<p style='font-size:12.5pt;margin:2pt 0 4pt'>"+esc(val("groupName"))+"</p>":"")+
+        "<table width='100%' border='1' cellspacing='0' cellpadding='1' style='border-collapse:collapse;width:100%;font-size:10pt'>"+
+        "<tr><th width='8%'>#</th><th width='57%' align='left'>Name</th>"+
+        "<th width='35%' align='left'>ID</th></tr>"+rows+"</table>"+
+        (members.length>6?
+          "<p><b>Department:</b> "+esc(bdept||"CSE")+" &nbsp;·&nbsp; <b>Semester:</b> "+
+          esc(sem||"—")+" &nbsp;·&nbsp; <b>Section:</b> "+esc(sec||"—")+"</p>":
+          "<p><b>Department:</b> "+esc(bdept||"CSE")+"<br><b>Semester:</b> "+esc(sem||"—")+
+          "<br><b>Section:</b> "+esc(sec||"—")+"</p>");
     }
+    /* one-page DOC: tighter vertical rhythm than before — the
+       old spacing pushed signature + date onto page 2 in
+       LibreOffice/Word. Long university names shrink instead
+       of overflowing with nowrap. */
+    var uniPt=uni.length>52?13.5:uni.length>40?16:uni.length>32?18.5:21;
+    var docCompact=state.mode==="group"&&members.length>6;
+    var signMt=docCompact?16:42,dateMt=state.show.sign?(docCompact?6:18):64;
+    if(docCompact)uniPt=Math.min(uniPt,15.5);
+    var toHtml="<p style='color:#111111;letter-spacing:2pt'><b>SUBMITTED TO</b></p>"+
+      (docCompact?
+        "<p><b>Name:</b> "+esc(val("toName")||"Teacher Name")+
+        " &nbsp;·&nbsp; <b>Designation:</b> "+esc(val("toDesig")||"Designation")+"</p>"+
+        "<p><b>Department:</b> "+esc(val("toDept")||"Department")+
+        " &nbsp;·&nbsp; "+esc(uni)+"</p>":
+        "<p><b>Name:</b> "+esc(val("toName")||"Teacher Name")+"</p>"+
+        "<p><b>Designation:</b> "+esc(val("toDesig")||"Designation")+"</p>"+
+        "<p><b>Department:</b> "+esc(val("toDept")||"Department")+"</p><p>"+esc(uni)+"</p>");
+    var byCell="<p style='color:#111111;letter-spacing:2pt'><b>SUBMITTED BY</b>"+
+      (state.mode==="group"?" (GROUP)":"")+
+      (docCompact&&val("groupName")?" — "+esc(val("groupName")):"")+"</p>"+byHtml;
+    /* large group: stacked full-width blocks — side-by-side
+       cells wrap every member name/ID and spill to page 2 */
+    var submitTable=docCompact?
+      "<table width='100%' cellspacing='0' cellpadding='4' style='margin-top:8pt'>"+
+      "<tr><td valign='top' style='border:1pt solid #d9d9d9'>"+toHtml+"</td></tr>"+
+      "<tr><td valign='top' style='border:1pt solid #d9d9d9'>"+byCell+"</td></tr></table>":
+      "<table width='100%' cellspacing='0' cellpadding='9' style='margin-top:24pt'><tr>"+
+      "<td width='50%' valign='top' style='border:1pt solid #d9d9d9'>"+toHtml+"</td>"+
+      "<td width='50%' valign='top' style='border:1pt solid #d9d9d9'>"+byCell+
+      "</td></tr></table>";
     var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' "+
       "xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'>"+
       "<title>"+esc(type)+" Cover Page</title>"+
-      "<style>@page{size:A4;margin:2cm}body{font-family:"+docFont+";color:#111111}"+
-      "p{margin:4pt 0;font-size:12.5pt;line-height:1.5}</style></head><body>"+
+      "<style>@page{size:A4;margin:"+(docCompact?"1.1cm":"1.7cm")+"}body{font-family:"+docFont+";color:#111111}"+
+      "p{margin:3pt 0;font-size:"+(docCompact?"11pt":"12.5pt")+
+      ";line-height:1.45}</style></head><body>"+
       "<div style='text-align:center'>"+
-      (logo?"<img src='"+logo+"' height='110'><br>":"")+
-      "<p style='font-size:21pt;font-weight:bold;color:"+accent+";margin-top:8pt;white-space:nowrap'>"+uniHtml+"</p>"+
+      (logo?"<img src='"+logo.src+"' width='"+Math.round(logo.w*(docCompact?0.55:1))+
+        "' height='"+Math.round(logo.h*(docCompact?0.55:1))+"'><br>":"")+
+      "<p style='font-size:"+uniPt+"pt;font-weight:bold;color:"+accent+";margin-top:6pt'>"+uniHtml+"</p>"+
       (state.show.tagline&&val("tagline")?"<p style='color:#111111'><i>"+esc(val("tagline"))+"</i></p>":"")+
-      (state.show.dept?"<p style='font-size:14pt'><b>"+esc(val("dept"))+"</b></p>":"")+
-      "<p style='font-size:20pt;font-weight:bold;color:#111111;margin-top:26pt;letter-spacing:2pt'>"+
-        esc(type.toUpperCase())+(no?"<br><span style='font-size:13pt;letter-spacing:0'>"+esc(noLabel)+": "+esc(no)+"</span>":"")+"</p>"+
+      (state.show.dept?"<p style='font-size:"+(docCompact?"11.5pt":"14pt")+"'><b>"+esc(val("dept"))+"</b></p>":"")+
+      "<p style='font-size:"+(docCompact?"15pt":"20pt")+
+        ";font-weight:bold;color:#111111;margin-top:"+(docCompact?"10pt":"18pt")+
+        ";letter-spacing:2pt'>"+
+        esc(type.toUpperCase())+(no?(docCompact?" — ":"<br>")+
+          "<span style='font-size:"+(docCompact?"11pt":"13pt")+
+          ";letter-spacing:0'>"+esc(noLabel)+": "+esc(no)+"</span>":"")+"</p>"+
       (state.show.course&&val("courseTitle")?
-        "<p style='margin-top:14pt'><b>Course Title:</b> "+esc(val("courseTitle"))+"</p>":"")+
-      (state.show.course&&val("courseCode")?
-        "<p><b>Course Code:</b> "+esc(val("courseCode"))+"</p>":"")+
-      ($("perfDate").value?
-        "<p><b>Date of Performance:</b> "+esc(fmtDate($("perfDate").value))+"</p>":"")+
-      "<p style='font-size:11pt;font-weight:bold;letter-spacing:3pt;color:#111111;margin-top:22pt'>"+topicLabel+"</p>"+
-      "<p style='font-size:18pt'><b>"+esc(val("topic")||"Your topic title")+"</b></p>"+
-      "</div>"+
-      "<table width='100%' cellspacing='0' cellpadding='10' style='margin-top:34pt'><tr>"+
-      "<td width='50%' valign='top' style='border:1pt solid #d9d9d9'>"+
-      "<p style='color:#111111;letter-spacing:2pt'><b>SUBMITTED TO</b></p>"+
-      "<p><b>Name:</b> "+esc(val("toName")||"Teacher Name")+"</p>"+
-      "<p><b>Designation:</b> "+esc(val("toDesig")||"Designation")+"</p>"+
-      "<p><b>Department:</b> "+esc(val("toDept")||"Department")+"</p><p>"+esc(uni)+"</p></td>"+
-      "<td width='50%' valign='top' style='border:1pt solid #d9d9d9'>"+
-      "<p style='color:#111111;letter-spacing:2pt'><b>SUBMITTED BY</b>"+
-      (state.mode==="group"?" (GROUP)":"")+"</p>"+byHtml+"</td></tr></table>"+
+        "<p style='margin-top:"+(docCompact?"6pt":"10pt")+"'><b>Course Title:</b> "+esc(val("courseTitle"))+"</p>":"")+
+      (docCompact?
+        ((state.show.course&&val("courseCode"))||$("perfDate").value?
+          "<p>"+(state.show.course&&val("courseCode")?
+            "<b>Course Code:</b> "+esc(val("courseCode")):"")+
+          (state.show.course&&val("courseCode")&&$("perfDate").value?" &nbsp;·&nbsp; ":"")+
+          ($("perfDate").value?
+            "<b>Date of Performance:</b> "+esc(fmtDate($("perfDate").value)):"")+"</p>":""):
+        (state.show.course&&val("courseCode")?
+          "<p><b>Course Code:</b> "+esc(val("courseCode"))+"</p>":"")+
+        ($("perfDate").value?
+          "<p><b>Date of Performance:</b> "+esc(fmtDate($("perfDate").value))+"</p>":""))+
+      (docCompact?
+        "<p style='margin-top:8pt;line-height:1.55'><span style='font-size:10pt;"+
+        "font-weight:bold;letter-spacing:2pt'>"+topicLabel+":</span> "+
+        "<span style='font-size:13.5pt'><b>"+
+        esc(val("topic")||"Your topic title")+"</b></span></p>":
+        "<p style='font-size:11pt;font-weight:bold;letter-spacing:3pt;"+
+        "color:#111111;margin-top:15pt'>"+topicLabel+"</p>"+
+        "<p style='font-size:17pt'><b>"+
+        esc(val("topic")||"Your topic title")+"</b></p>")+
+      "</div>"+submitTable+
       (state.show.sign?
-        "<table width='100%' cellspacing='0' cellpadding='0' style='margin-top:64pt'><tr>"+
-        "<td width='50%'><p style='border-top:1pt solid #999999;width:78%;padding-top:5pt'>Signature of Teacher</p></td>"+
-        "<td width='50%' align='right'><p style='border-top:1pt solid #999999;width:78%;margin-left:22%;padding-top:5pt;text-align:right'>Signature of Student</p></td>"+
+        "<table width='100%' cellspacing='0' cellpadding='0' style='margin-top:"+signMt+"pt'><tr>"+
+        "<td width='50%' style='padding-right:38pt'><p style='border-top:1pt solid #999999;padding-top:5pt'>Signature of Teacher</p></td>"+
+        "<td width='50%' align='right' style='padding-left:38pt'><p style='border-top:1pt solid #999999;padding-top:5pt;text-align:right'>Signature of Student</p></td>"+
         "</tr></table>":"")+
-      "<div style='text-align:center;margin-top:"+(state.show.sign?"30pt":"110pt")+"'>"+
-      "<p style='font-size:10.5pt;letter-spacing:3pt;color:#111111'>DATE OF SUBMISSION</p>"+
-      "<p style='font-size:15pt;color:#111111'><b>"+esc(fmtDate($("subDate").value))+"</b></p></div>"+
+      "<div style='text-align:center;margin-top:"+dateMt+"pt'>"+
+      (docCompact?
+        "<p style='color:#111111'><span style='font-size:10pt;letter-spacing:2pt'>"+
+        "DATE OF SUBMISSION:</span> <b style='font-size:13pt'>"+
+        esc(fmtDate($("subDate").value))+"</b></p>":
+        "<p style='font-size:10.5pt;letter-spacing:3pt;color:#111111'>DATE OF SUBMISSION</p>"+
+        "<p style='font-size:15pt;color:#111111'><b>"+
+        esc(fmtDate($("subDate").value))+"</b></p>")+"</div>"+
       "</body></html>";
     showExport(new Blob(["\ufeff"+html],{type:"application/msword"}),fileBase()+".doc","DOC");
   }).catch(function(){toast("Could not create the DOC — please try again.")})
@@ -4592,6 +4745,11 @@ var L={
   tipName:"Tip: your name is empty — add it in the Student step.",
   warnTitle:"A few fields are still empty — tap one to fix it:",
   fix:"Fix",saving:"Saving…",saved:"Saved on this device",restored:"Restored saved work",
+  hideExport:"Hide",showExport:"Export",
+  editStep:{2:"Edit Document Details",3:"Edit University Details",
+   4:"Edit Instructor Details",5:"Edit Student Details",
+   6:"Edit Date & Options"},
+  emptyMsg:function(label){return label+" is empty."},
   fields:{topic:"Topic",uniName:"University name",teacherName:"Teacher name",
    yourName:"Your name",studentId:"Student ID",memberNames:"Member name",
    memberIds:"Member ID",date:"Submission date"},
@@ -4624,6 +4782,11 @@ var L={
   tipName:"পরামর্শ: আপনার নাম খালি আছে — শিক্ষার্থীর ধাপে বসিয়ে নিন।",
   warnTitle:"কয়েকটি ঘর এখনও খালি আছে — ঠিক করতে চাপ দিন:",
   fix:"ঠিক করুন",saving:"সংরক্ষণ হচ্ছে…",saved:"এই ডিভাইসে সংরক্ষিত",restored:"সংরক্ষিত কাজ ফিরিয়ে আনা হয়েছে",
+  hideExport:"লুকান",showExport:"ডাউনলোড",
+  editStep:{2:"নথির বিবরণ বদলান",3:"বিশ্ববিদ্যালয়ের তথ্য বদলান",
+   4:"শিক্ষকের তথ্য বদলান",5:"শিক্ষার্থীর তথ্য বদলান",
+   6:"তারিখ ও বিকল্প বদলান"},
+  emptyMsg:function(label){return label+" খালি আছে।"},
   fields:{topic:"বিষয়",uniName:"বিশ্ববিদ্যালয়ের নাম",teacherName:"শিক্ষকের নাম",
    yourName:"আপনার নাম",studentId:"শিক্ষার্থীর আইডি",memberNames:"সদস্যের নাম",
    memberIds:"সদস্যের আইডি",date:"জমা দেওয়ার তারিখ"},
@@ -4672,10 +4835,61 @@ function expandStep(n){
 
 /* ----- export sheet wrapper (download bar keeps its ids) ----- */
 var dlBar=document.querySelector(".download-bar"),sheetHead=$("exportSheetHead");
+var exportSheet=null,exportCollapseBtn=null;
 if(dlBar&&sheetHead){
   var sheet=document.createElement("div");sheet.className="export-sheet";
+  exportSheet=sheet;
   dlBar.parentNode.insertBefore(sheet,dlBar);
-  sheet.appendChild(sheetHead);sheet.appendChild(dlBar);
+  sheet.appendChild(sheetHead);
+  /* validation inside the sheet: visible right above the export
+     buttons (clear before export), never hidden below the cover
+     or behind the fixed mobile sheet */
+  var vBox=$("validationBox");
+  if(vBox)sheet.appendChild(vBox);
+  sheet.appendChild(dlBar);
+  /* collapsible compact sheet on mobile */
+  exportCollapseBtn=document.createElement("button");
+  exportCollapseBtn.type="button";
+  exportCollapseBtn.className="export-collapse-btn";
+  exportCollapseBtn.id="exportCollapseBtn";
+  exportCollapseBtn.setAttribute("aria-expanded","true");
+  exportCollapseBtn.innerHTML='<span id="exportCollapseLbl">Hide</span>'+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" '+
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    '<path d="M6 9l6 6 6-6"/></svg>';
+  sheetHead.appendChild(exportCollapseBtn);
+  exportCollapseBtn.addEventListener("click",function(){
+    var collapsed=sheet.classList.toggle("collapsed");
+    exportCollapseBtn.setAttribute("aria-expanded",collapsed?"false":"true");
+    refreshCollapseLbl();syncExportReserve();
+  });
+}
+function refreshCollapseLbl(){
+  var lbl=$("exportCollapseLbl");if(!lbl||!exportSheet)return;
+  lbl.textContent=exportSheet.classList.contains("collapsed")?
+    t().showExport:t().hideExport;
+}
+/* measured bottom reserve: fixed sheet sits above the bottom
+   bar by its real height; page padding reserves sheet+bar so
+   the whole A4 (and help/footer) scrolls clear of both */
+function syncExportReserve(){
+  if(!exportSheet)return;
+  var bar=document.querySelector(".bottom-bar");
+  var barH=bar?bar.getBoundingClientRect().height:0;
+  var sheetH=exportSheet.getBoundingClientRect().height;
+  if(barH>0)document.documentElement.style.setProperty(
+    "--sheet-bottom",Math.round(barH+7)+"px");
+  if(sheetH>0&&barH>0)document.documentElement.style.setProperty(
+    "--export-reserve",Math.round(sheetH+7+barH)+"px");
+}
+window.addEventListener("resize",syncExportReserve);
+window.addEventListener("orientationchange",function(){
+  setTimeout(syncExportReserve,80);setTimeout(syncExportReserve,380)});
+if(window.ResizeObserver&&exportSheet){
+  var sheetRO=new ResizeObserver(function(){syncExportReserve()});
+  sheetRO.observe(exportSheet);
+  var barEl=document.querySelector(".bottom-bar");
+  if(barEl)sheetRO.observe(barEl);
 }
 
 /* ----- mobile step wizard ----- */
@@ -4715,8 +4929,10 @@ function setStep(n,scroll){
   if(step===TOTAL)validationTouched=true;
   updateValidation();
   if(scroll&&isWizard())window.scrollTo(0,0);
+  syncExportReserve();
   window.dispatchEvent(new Event("resize"));
-  setTimeout(function(){window.dispatchEvent(new Event("resize"))},90);
+  setTimeout(function(){window.dispatchEvent(new Event("resize"));
+    syncExportReserve()},90);
 }
 $("stepPrev").addEventListener("click",function(){setStep(step-1,true)});
 $("stepNext").addEventListener("click",function(){
@@ -4909,7 +5125,9 @@ function applyNewLang(){
   $("welcomeGuideSummary").textContent=c.guide;
   $("welcomeGuideList").innerHTML=c.guideItems.map(function(x){return "<li>"+x+"</li>"}).join("");
   refreshStepChrome();
+  refreshCollapseLbl();
   updateValidation();
+  syncExportReserve();
   setSaveIndicator(saveState);
   if(!tourCard.hidden)renderTour();
 }
@@ -4958,23 +5176,37 @@ function updateValidation(){
   if(!miss.length){box.hidden=true;box.innerHTML="";}
   else{
     box.hidden=false;
-    box.innerHTML='<span class="vb-title"><span class="vb-icon" aria-hidden="true">!</span>'+
-      c.warnTitle+'</span>'+miss.slice(0,6).map(function(m){
-        return '<button type="button" class="vb-chip" data-key="'+m.key+'" title="'+
-          c.fix+': '+c.fields[m.key]+'">'+c.fields[m.key]+' ›</button>';
-      }).join("");
+    /* grouped by wizard step: plain sentences ("Your name is
+       empty.") + one actionable Edit control per step that
+       navigates there and highlights the missing field(s).
+       Preview/export are never blocked. */
+    var steps=[];
+    miss.forEach(function(m){
+      if(steps.indexOf(m.step)<0)steps.push(m.step);});
+    box.innerHTML=steps.map(function(stepNo){
+      var group=miss.filter(function(m){return m.step===stepNo});
+      var msg=group.map(function(m){return c.emptyMsg(c.fields[m.key])}).join(" ");
+      return '<div class="vb-row">'+
+        '<span class="vb-msg"><span class="vb-icon" aria-hidden="true">!</span>'+msg+'</span>'+
+        '<button type="button" class="vb-edit" data-step="'+stepNo+'">'+
+        (c.editStep[stepNo]||c.fix)+' ›</button></div>';
+    }).join("");
     if(validationTouched)miss.forEach(function(m){
       var el=m.focusEl||(m.focus?$(m.focus):null);
       if(el){el.classList.add("field-invalid");el.setAttribute("aria-invalid","true");}
     });
   }
+  syncExportReserve();
   if(wasHidden!==box.hidden)window.dispatchEvent(new Event("resize"));
 }
 $("validationBox").addEventListener("click",function(e){
-  var chip=e.target.closest?e.target.closest(".vb-chip"):null;
-  if(!chip)return;
-  var m=missingFields().filter(function(x){return x.key===chip.dataset.key})[0];
-  if(m)goToField(m.step,m.focus||null,m.focusEl||null);
+  var btn=e.target.closest?e.target.closest(".vb-edit"):null;
+  if(!btn)return;
+  var stepNo=+btn.dataset.step;
+  var m=missingFields().filter(function(x){return x.step===stepNo})[0];
+  if(!m)return;
+  validationTouched=true;updateValidation();
+  goToField(m.step,m.focus||null,m.focusEl||null);
 });
 function showStepTip(m){
   var el=$("stepTip");if(!el)return;
@@ -5137,6 +5369,8 @@ applyNewLang();
 setStep(1,false);
 restoreSave();
 updateValidation();
+syncExportReserve();
+setTimeout(syncExportReserve,350);
 if(!onboarded())welcome.hidden=false;
 })();
 </script>
