@@ -768,7 +768,12 @@ table.members td.mid{white-space:nowrap;font-weight:400}
 .cover-page.many-members table.members{font-size:14.5px}
 .cover-page.many-members table.members td{padding:5px 6px 5px 0}
 .c-sign{display:none;margin-top:30px;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
-.cover-page.show-sign .c-sign{display:grid}
+/* Signature ON hole free space-ta signature block ar date footer
+   dujonei vag kore ney (margin-top:auto) — signature Submitted
+   card-er gaye lege upore uthe jabe na, card-er niche clear gap
+   rekhe bosbe, date-o page-er ekdom nichei thakbe. Minimum gap
+   padding-top diye rakha, fit level-eo kombe na bollei chole. */
+.cover-page.show-sign .c-sign{display:grid;margin-top:auto;padding-top:30px}
 .c-sign .sig{font-size:14.5px;color:#111}
 .c-sign .sig .line{border-top:1.8px solid #999;width:78%;margin-bottom:7px;height:26px}
 .c-footer{margin-top:auto;padding-top:28px;text-align:center}
@@ -1352,7 +1357,7 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-1 .c-topic.xlong{font-size:calc(20.5px*var(--ts,1))}
 .cover-page.fit-1 table.members td{padding-top:6px;padding-bottom:6px}
 .cover-page.fit-1 .shared-info{margin-top:9px}
-.cover-page.fit-1 .c-sign{margin-top:22px}
+.cover-page.fit-1 .c-sign{padding-top:22px}
 .cover-page.fit-1 .submit-grid{margin-top:calc(var(--sgap,42px)*0.8)}
 .cover-page.fit-1 .sbox{padding-top:13px;padding-bottom:11px}
 .cover-page.tpl-dark.fit-1 .sbox{padding-top:0}
@@ -1394,7 +1399,7 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-2 table.members td{padding-top:4.5px;padding-bottom:4.5px}
 .cover-page.fit-2 table.members th{padding-bottom:5px}
 .cover-page.fit-2 .shared-info{margin-top:8px}
-.cover-page.fit-2 .c-sign{margin-top:14px}
+.cover-page.fit-2 .c-sign{padding-top:18px}
 .cover-page.fit-2 .c-sign .sig .line{height:20px}
 .cover-page.fit-2 .submit-grid{margin-top:calc(var(--sgap,42px)*0.62)}
 .cover-page.fit-2 .sbox{padding-top:11px;padding-bottom:10px}
@@ -1442,8 +1447,8 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-3 table.members td{padding-top:3.5px;padding-bottom:3.5px}
 .cover-page.fit-3 table.members th{padding-bottom:4px;font-size:11.5px}
 .cover-page.fit-3 .shared-info{margin-top:7px}
-.cover-page.fit-3 .c-sign{margin-top:10px}
-.cover-page.fit-3 .c-sign .sig .line{height:16px}
+.cover-page.fit-3 .c-sign{padding-top:16px}
+.cover-page.fit-3 .c-sign .sig .line{height:18px}
 .cover-page.fit-3 .submit-grid{margin-top:calc(var(--sgap,42px)*0.45)}
 .cover-page.fit-3 .sbox{padding-top:9px;padding-bottom:8px}
 .cover-page.tpl-dark.fit-3 .sbox{padding-top:0}
@@ -1490,8 +1495,8 @@ table.members td{overflow-wrap:break-word}
 .cover-page.fit-4 table.members td{padding-top:2.5px;padding-bottom:2.5px}
 .cover-page.fit-4 table.members th{padding-bottom:3px;font-size:10.5px}
 .cover-page.fit-4 .shared-info{margin-top:6px}
-.cover-page.fit-4 .c-sign{margin-top:8px}
-.cover-page.fit-4 .c-sign .sig .line{height:13px}
+.cover-page.fit-4 .c-sign{padding-top:14px}
+.cover-page.fit-4 .c-sign .sig .line{height:16px}
 .cover-page.fit-4 .submit-grid{margin-top:calc(var(--sgap,42px)*0.3)}
 .cover-page.fit-4 .sbox{padding-top:7px;padding-bottom:6px}
 .cover-page.tpl-dark.fit-4 .sbox{padding-top:0}
@@ -3066,7 +3071,16 @@ function measureCover(clone){
   for(var i=0;i<inner.children.length;i++){
     var ch=inner.children[i],s=getComputedStyle(ch);
     if(s.display==="none")continue;
-    total+=ch.offsetHeight+(parseFloat(s.marginTop)||0)+(parseFloat(s.marginBottom)||0);
+    /* c-sign / c-footer-er margin-top:auto holo bachi free space —
+       oita content hisebe gunle total sobsomoy page height-er soman
+       hoye rounding-e 1-2px beshi dekhay, ar fit level ojotha ek
+       dhap beshi compact hoye sob lekha upore uthe jeto (signature
+       ON korlei beshi hoto). Tai auto margin bad diye shudhu asol
+       content mepe ni; free space thakle seta signature ar date-er
+       majhe vag hoye boshe. */
+    var mt=(ch.classList.contains("c-sign")||ch.classList.contains("c-footer"))?0:
+      (parseFloat(s.marginTop)||0);
+    total+=ch.offsetHeight+mt+(parseFloat(s.marginBottom)||0);
   }
   return{total:total,height:inner.clientHeight};
 }
