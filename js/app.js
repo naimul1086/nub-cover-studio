@@ -125,7 +125,7 @@ function buildTemplates() {
       title="${esc(t.name)} — click to apply">
       <span class="mini" data-mini="${t.id}" style="--m1:${t.c1};--m2:${t.c2}">
         <img class="mini-logo" src="${LOGOS.emblem}" alt="">
-        <span class="mini-uni">Northern University<br>Bangladesh</span>
+        <span class="mini-uni">Northern University Bangladesh</span>
         <span class="mini-dept">Department of CSE</span>
         <span class="mini-doc">ASSIGNMENT</span>
         <span class="mini-no">Assignment No: 01</span>
@@ -397,11 +397,13 @@ function fitPreview() {
   const cover = $('cover');
   if (!scroll.clientWidth) { requestAnimationFrame(fitPreview); return; }
   const avail = Math.max(160, scroll.clientWidth - 24);
-  const scale = zoom === null ? Math.min(1, avail / 794) : zoom;
+  // Fit by width AND height so the whole cover (incl. date) shows without scrolling
+  const availH = Math.max(320, Math.min(window.innerHeight - 300, 900));
+  const scale = zoom === null ? Math.min(1, avail / 794, availH / 1123) : zoom;
   cover.style.transform = `scale(${scale})`;
   stage.style.width = Math.floor(794 * scale) + 'px';
   stage.style.height = Math.floor(1123 * scale) + 'px';
-  if (zoom === null) { scroll.scrollLeft = 0; }
+  if (zoom === null) { scroll.scrollLeft = 0; scroll.scrollTop = 0; }
   $('zoomLabel').textContent = zoom === null ? 'Fit' : Math.round(scale * 100) + '%';
 }
 

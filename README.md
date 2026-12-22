@@ -4,6 +4,12 @@ Free cover page maker for **Northern University Bangladesh** students.
 Pure HTML, CSS and JavaScript — no build step, no server, no sign-up.
 Host it free on **GitHub Pages**.
 
+![NUB Cover Studio — 18 design gallery](screenshots/design-gallery.png)
+
+| Mobile preview | Geometric design |
+|---|---|
+| ![Mobile preview](screenshots/mobile-preview.png) | ![Geometric design](screenshots/geometric-design.png) |
+
 ## Features
 
 - **12 document types** — Assignment, Lab Report, Project Report, Presentation,
@@ -62,9 +68,11 @@ Every future edit you push to `main` updates the live site automatically.
 
 ```
 index.html          Page structure (form + A4 cover preview)
-css/style.css       Liquid glass UI, 8 cover themes, print styles
+css/style.css       Liquid glass UI, 18 cover designs, print styles
 js/app.js           Templates, live preview, PDF/DOC/PNG download
+js/logo-data.js     Logos embedded as data URIs (PDF works from local files too)
 js/vendor/          Bundled html2canvas + jsPDF (offline PDF/PNG export)
+screenshots/        README screenshots
 assets/             Northern University Bangladesh logos + favicon
 .nojekyll           Tells GitHub Pages to serve files as-is
 ```

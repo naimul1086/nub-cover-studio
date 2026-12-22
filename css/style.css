@@ -848,3 +848,39 @@ html,body{overflow-x:clip;max-width:100%}
     #fff;
   clip-path:none;border:1.5px solid #155e75}
 .mini[data-mini="geometric2"] .mini-doc{border:1.5px solid #f59e0b;padding:2px 5px}
+.mini-uni{white-space:nowrap;font-size:7px}
+@media (max-width:640px){.mini-uni{font-size:8px}}
+
+/* ===== Designs aro alada: per-design doc-type, topic, ornament ===== */
+.cover[data-theme="classic"] .cover-doc-type{border-bottom:4px double #1e3a8a;padding-bottom:8px}
+.cover[data-theme="classic"] .cover-topic{border-bottom:2px solid #1e3a8a;padding-bottom:10px}
+.cover[data-theme="gradient"] .cover-doc-type{background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.cover[data-theme="gradient"] .cover-topic{text-decoration:underline;text-decoration-color:#db2777;
+  text-decoration-thickness:3px;text-underline-offset:8px}
+.cover[data-theme="minimal"] .cover-doc-type{letter-spacing:8px;font-size:22px;color:#374151}
+.cover[data-theme="minimal"] .cover-topic{font-weight:600}
+.cover[data-theme="emerald"] .cover-doc-type{background:#065f46;color:#fff;padding:8px 26px;border-radius:999px}
+.cover[data-theme="emerald"] .cover-topic{color:#065f46}
+.cover[data-theme="crimson"] .cover-doc-type{background:#7f1d1d;color:#fbbf24;padding:10px 30px;letter-spacing:4px}
+.cover[data-theme="crimson"] .cover-topic{border-top:2px solid #b45309;border-bottom:2px solid #b45309;padding:10px 0}
+.cover[data-theme="geometric"] .cover-doc-type{border:2px solid #0369a1;padding:8px 24px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.cover[data-theme="serif"] .cover-doc-type{font-style:italic;text-transform:none;letter-spacing:1px}
+.cover[data-theme="serif"] .cover-topic{font-style:italic}
+.cover[data-theme="teal"] .cover-doc-type{border:2px dashed #0f766e;padding:8px 24px;border-radius:12px;color:#0f766e}
+.cover[data-theme="teal"] .cover-topic{color:#115e59}
+.cover[data-theme="golden"] .cover-doc-type{color:#92400e;letter-spacing:6px}
+.cover[data-theme="golden"] .cover-topic{border-bottom:3px double #b45309;padding-bottom:10px}
+.cover[data-theme="split"] .cover-doc-type{background:#1d4ed8;color:#fff;padding:8px 26px;border-radius:4px}
+.cover[data-theme="split"] .cover-topic{text-align:left}
+.cover[data-theme="bw"] .cover-doc-type{background:#111;color:#fff;padding:8px 26px;letter-spacing:5px}
+.cover[data-theme="modernblue"] .cover-doc-type{background:linear-gradient(90deg,#0284c7,#2563eb);
+  color:#fff;padding:10px 30px;border-radius:999px}
+.cover[data-theme="modernblue"] .cover-topic{color:#1e40af}
+.cover[data-theme="academic"] .cover-doc-type{border-top:2px solid #111;border-bottom:2px solid #111;padding:8px 20px}
+.cover[data-theme="crimson2"] .cover-doc-type{background:#881337;color:#fff;padding:12px 34px;letter-spacing:5px}
+.cover[data-theme="crimson2"] .cover-topic{color:#881337}
+.cover[data-theme="minimalclean"] .cover-doc-type{font-size:20px;letter-spacing:10px;color:#6b7280}
+.cover[data-theme="royalpurple"] .cover-doc-type{background:linear-gradient(90deg,#6d28d9,#c026d3);
+  color:#fff;padding:10px 30px;border-radius:8px}
+.cover[data-theme="royalpurple"] .cover-topic{color:#6b21a8}
