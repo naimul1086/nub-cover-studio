@@ -2583,6 +2583,33 @@ body.fs-preview .preview-col{padding-bottom:calc(30px +
 body.fs-preview .help{display:none!important}
 body.fs-preview .export-sheet{display:none!important}
 @media print{.export-collapse-btn{display:none!important}}
+/* ============================================================
+   Final remaining fixes — validation collapses to a compact
+   summary on mobile (separate from the export-options
+   collapsible) so the fixed sheet never covers the A4;
+   state-aware theme label in the More menu.
+   ============================================================ */
+.vb-summary{display:none}
+.vb-details{display:flex;flex-direction:column;gap:8px}
+@media(max-width:768px){
+  .validation-box{gap:0;padding:4px 12px}
+  .vb-summary{display:flex;align-items:center;gap:8px;width:100%;
+    min-height:44px;padding:6px 0;border:0;background:transparent;
+    color:inherit;font-size:13px;font-weight:800;text-align:left;cursor:pointer}
+  .vb-summary .vb-chev{margin-left:auto;flex:none;width:16px;height:16px;
+    transition:transform .18s ease}
+  .vb-summary[aria-expanded="true"] .vb-chev{transform:rotate(180deg)}
+  .validation-box:not(.vb-open) .vb-details{display:none}
+  .validation-box.vb-open{gap:8px;padding-bottom:10px}
+}
+body.fs-preview .validation-box,body.fs-preview .tour-card{display:none!important}
+@media(max-width:640px){
+  .more-menu #themeBtn::after{content:"Switch to dark mode"}
+  :root[data-theme="dark"] .more-menu #themeBtn::after{content:"Switch to light mode"}
+  :root[data-lang="bn"] .more-menu #themeBtn::after{content:"ডার্ক মোড চালু করুন"}
+  :root[data-lang="bn"][data-theme="dark"] .more-menu #themeBtn::after{content:"লাইট মোড চালু করুন"}
+}
+@media print{.vb-summary{display:none!important}}
 </style>
 </head>
 <body data-view="edit">
@@ -3121,7 +3148,7 @@ body.fs-preview .export-sheet{display:none!important}
     <a class="btn" id="exportOpen" href="#" target="_blank" rel="noopener">Open in a new tab</a>
     <figure class="export-preview" id="exportPreview" hidden>
       <img id="exportPreviewImg" alt="Cover page preview">
-      <figcaption data-i18n-html="exportFig">If the download does not work at all, <b>long-press</b> this image and choose “Save image / Download image” — the cover will be saved as an image.</figcaption>
+      <figcaption id="exportFigCaption" data-i18n-html="exportFig"><b>Image backup — not a PDF:</b> if the PDF download does not work at all, save this image instead (long-press on a phone, right-click on a computer). It is a picture of the cover, not a PDF file.</figcaption>
     </figure>
     <button type="button" class="btn" id="exportClose">Close</button>
   </div>
@@ -3416,8 +3443,8 @@ help:{en:'<b>How to use:</b> pick a template, enter your details, then download 
   bn:'<b>ব্যবহারের নিয়ম:</b> টেমপ্লেট বেছে নিন, নিজের তথ্য বসান, তারপর <b>পিডিএফ</b> (হুবহু ডিজাইন), <b>ডক</b> (সম্পাদনাযোগ্য) বা <b>পিএনজি</b> ডাউনলোড করুন। ডাউনলোড আটকে গেলে <b>ফাইল তৈরি</b> বাক্সের <b>শেয়ার / সংরক্ষণ করুন</b> বোতাম ব্যবহার করুন।'},
 footer:{en:'<b style="color:var(--ink)">Made by Naimul Islam</b> · CSE, Northern University Bangladesh · Batch Summer 2023<br>Northern University Bangladesh — Knowledge for Innovation and Change<br>Free cover page maker for assignments, lab reports &amp; projects. No sign-up — everything happens in your browser.',
   bn:'<b style="color:var(--ink)">তৈরি করেছেন নাইমুল ইসলাম</b> · সিএসই, নর্দার্ন ইউনিভার্সিটি বাংলাদেশ · ব্যাচ: সামার ২০২৩<br>নর্দার্ন ইউনিভার্সিটি বাংলাদেশ — উদ্ভাবন ও পরিবর্তনের জন্য জ্ঞান<br>অ্যাসাইনমেন্ট, ল্যাব রিপোর্ট ও প্রজেক্টের জন্য বিনামূল্যের কভার পেজ মেকার। সাইন-আপ লাগবে না — সবকিছু আপনার ব্রাউজারেই হয়।'},
-exportFig:{en:'If the download does not work at all, <b>long-press</b> this image and choose “Save image / Download image” — the cover will be saved as an image.',
-  bn:'ডাউনলোড একেবারেই না হলে এই ছবিতে <b>লম্বা চাপ</b> দিয়ে “ছবি সংরক্ষণ করুন / ছবি ডাউনলোড করুন” বেছে নিন — কভার ছবি হিসেবে সংরক্ষিত হবে।'}
+exportFig:{en:'<b>Image backup — not a PDF:</b> if the PDF download does not work at all, save this image instead (long-press on a phone, right-click on a computer). It is a picture of the cover, not a PDF file.',
+  bn:'<b>ছবির ব্যাকআপ — পিডিএফ নয়:</b> পিডিএফ ডাউনলোড একেবারেই না হলে এই ছবিটি সংরক্ষণ করুন (ফোনে লম্বা চাপ, কম্পিউটারে রাইট-ক্লিক)। এটি কভারের ছবি, পিডিএফ ফাইল নয়।'}
 };
 var I18N_REV={};
 Object.keys(I18N).forEach(function(k){I18N_REV[I18N[k]]=k});
@@ -4270,21 +4297,36 @@ function showExport(blob,name,label,previewDataUrl){
     var f=new File([blob],name,{type:blob.type||"application/octet-stream"});
     if(navigator.canShare&&navigator.canShare({files:[f]}))exportFile=f;
   }catch(e){exportFile=null}
-  sh.hidden=!exportFile;
+  /* platform-appropriate instructions: the native share sheet is
+     a phone/tablet route; desktop gets direct download + new tab
+     with no phone wording (desktop Chrome canShare files too) */
+  var isMobileLike=/Android|iPhone|iPod/i.test(navigator.userAgent)||
+    (window.matchMedia&&matchMedia("(pointer:coarse)").matches&&
+     matchMedia("(max-width:1024px)").matches);
+  var canShareSave=!!exportFile&&isMobileLike;
+  sh.hidden=!canShareSave;
   sh.textContent=label+(state.lang==="bn"?" শেয়ার / সংরক্ষণ করুন":" share / save");
-  dl.className=exportFile?"btn":"btn green";
-  /* cover chobi preview — long-press kore save korar fallback */
+  dl.className=canShareSave?"btn":"btn green";
+  /* cover image preview — labelled image backup, never a PDF */
   var pv=$("exportPreview");
   if(previewDataUrl){$("exportPreviewImg").src=previewDataUrl;pv.hidden=false}
   else{pv.hidden=true;$("exportPreviewImg").removeAttribute("src")}
+  var fig=$("exportFigCaption");
+  if(fig)fig.textContent=state.lang==="bn"?
+    (label==="PNG"?
+      "এটাই আপনার কভারের ছবি। ডাউনলোড না হলে এই ছবিটি সরাসরি সংরক্ষণ করুন (ফোনে লম্বা চাপ, কম্পিউটারে রাইট-ক্লিক)।":
+      "ছবির ব্যাকআপ — পিডিএফ নয়: পিডিএফ ডাউনলোড একেবারেই না হলে এই ছবিটি সংরক্ষণ করুন (ফোনে লম্বা চাপ, কম্পিউটারে রাইট-ক্লিক)। এটি কভারের ছবি, পিডিএফ ফাইল নয়।"):
+    (label==="PNG"?
+      "This is your cover image. If the download does not work, save this image directly (long-press on a phone, right-click on a computer).":
+      "Image backup — not a PDF: if the PDF download does not work at all, save this image instead (long-press on a phone, right-click on a computer). It is a picture of the cover, not a PDF file.");
   $("exportTitle").textContent=label+(state.lang==="bn"?" তৈরি ✓":" ready ✓");
-  /* Share/Save = phone-er share sheet (Files/Drive); Download =
-     browser-e direct download — duita alada kore bola */
+  /* only claim what actually happened: the file was generated and
+     a download was requested — success is the user's to confirm */
   $("exportMsg").textContent=state.lang==="bn"?
-    (exportFile?
+    (canShareSave?
       "আপনার ফাইল তৈরি। “শেয়ার / সংরক্ষণ করুন” চাপলে ফোনের শেয়ার শিট খুলবে — সেখান থেকে ফাইলস বা ড্রাইভে সংরক্ষণ করুন। “ডাউনলোড করুন” চাপলে ব্রাউজারে সরাসরি ডাউনলোড হবে।":
-      "আপনার ফাইল তৈরি এবং ডাউনলোড শুরু করার চেষ্টা করা হয়েছে। ফাইলটি না পেলে নিচের “ডাউনলোড করুন” বোতাম ব্যবহার করুন, অথবা নতুন ট্যাবে খুলে সেখান থেকে সংরক্ষণ করুন।"):
-    (exportFile?
+      "আপনার ফাইল তৈরি এবং ডাউনলোড শুরু করার অনুরোধ করা হয়েছে। ফাইলটি না পেলে নিচের “ডাউনলোড করুন” বোতাম ব্যবহার করুন, অথবা নতুন ট্যাবে খুলে সেখান থেকে সংরক্ষণ করুন।"):
+    (canShareSave?
       "Your file is ready. “Share / Save” opens your phone's share sheet to save it to Files or Drive. “Download” downloads it directly in the browser.":
       "Your file is ready and a download was requested. If it does not appear, use the “Download” button below — or open it in a new tab and save it from there.");
   $("exportOverlay").hidden=false;
@@ -4292,16 +4334,19 @@ function showExport(blob,name,label,previewDataUrl){
   var a=document.createElement("a");
   a.href=exportUrl;a.download=name;
   document.body.appendChild(a);a.click();a.remove();
-  toast(state.lang==="bn"?label+" তৈরি ✓ — বাক্স থেকে শেয়ার / সংরক্ষণ বা ডাউনলোড বেছে নিন।":
-    label+" ready ✓ — choose Share / Save or Download in the box.");
+  toast(state.lang==="bn"?
+    (canShareSave?label+" তৈরি ✓ — বাক্স থেকে শেয়ার / সংরক্ষণ বা ডাউনলোড বেছে নিন।":
+      label+" তৈরি ✓ — ডাউনলোড না এলে বাক্সের ডাউনলোড বা নতুন ট্যাব ব্যবহার করুন।"):
+    (canShareSave?label+" ready ✓ — choose Share / Save or Download in the box.":
+      label+" ready ✓ — if the download does not appear, use Download or Open in a new tab in the box."));
 }
 $("exportShare").addEventListener("click",function(){
   if(!exportFile)return;
   navigator.share({files:[exportFile],title:exportFile.name})
-    .then(function(){toast("Saved/shared ✓")})
+    .then(function(){toast(state.lang==="bn"?"সংরক্ষিত / শেয়ার করা হয়েছে ✓":"Saved/shared ✓")})
     .catch(function(e){
       if(e&&e.name==="AbortError")return;
-      toast("Sharing failed — use the download button or long-press the image to save it.");
+      toast(state.lang==="bn"?"শেয়ার করা যায়নি — ডাউনলোড বোতাম ব্যবহার করুন, অথবা নিচের ছবির ব্যাকআপ সংরক্ষণ করুন।":"Sharing failed — use the Download button, or save the image backup below.");
     });
 });
 $("exportClose").addEventListener("click",function(){$("exportOverlay").hidden=true});
@@ -4617,6 +4662,10 @@ function syncThemeBtn(){
   var dark=document.documentElement.dataset.theme==="dark";
   $("themeBtn").innerHTML=dark?SUN:MOON;
   $("themeBtn").setAttribute("aria-pressed",dark?"true":"false");
+  var bn=document.documentElement.dataset.lang==="bn";
+  var lbl=dark?(bn?"লাইট মোড চালু করুন":"Switch to light mode"):
+               (bn?"ডার্ক মোড চালু করুন":"Switch to dark mode");
+  $("themeBtn").setAttribute("aria-label",lbl);$("themeBtn").title=lbl;
   var tc=$("themeColor");if(tc)tc.setAttribute("content",dark?"#070510":"#f3f0fb");
 }
 $("themeBtn").addEventListener("click",function(){
@@ -4624,7 +4673,7 @@ $("themeBtn").addEventListener("click",function(){
   document.documentElement.dataset.theme=next;
   try{localStorage.setItem("coverMakerTheme",next)}catch(e){}
   syncThemeBtn();
-  toast(next==="dark"?"Dark mode on — black and lavender":"Light mode on — white and lavender");
+  toast(state.lang==="bn"?(next==="dark"?"ডার্ক মোড চালু — কালো ও ল্যাভেন্ডার":"লাইট মোড চালু — সাদা ও ল্যাভেন্ডার"):(next==="dark"?"Dark mode on — black and lavender":"Light mode on — white and lavender"));
 });
 syncThemeBtn();
 
@@ -4766,6 +4815,7 @@ var L={
    4:"Edit Instructor Details",5:"Edit Student Details",
    6:"Edit Date & Options"},
   emptyMsg:function(label){return label+" is empty."},
+  issuesToFix:function(n){return n===1?"1 issue to fix":n+" issues to fix"},
   fields:{topic:"Topic",uniName:"University name",teacherName:"Teacher name",
    yourName:"Your name",studentId:"Student ID",memberNames:"Member name",
    memberIds:"Member ID",date:"Submission date"},
@@ -4803,6 +4853,7 @@ var L={
    4:"শিক্ষকের তথ্য বদলান",5:"শিক্ষার্থীর তথ্য বদলান",
    6:"তারিখ ও বিকল্প বদলান"},
   emptyMsg:function(label){return label+" খালি আছে।"},
+  issuesToFix:function(n){return bnNum(n)+"টি সমস্যা ঠিক করুন"},
   fields:{topic:"বিষয়",uniName:"বিশ্ববিদ্যালয়ের নাম",teacherName:"শিক্ষকের নাম",
    yourName:"আপনার নাম",studentId:"শিক্ষার্থীর আইডি",memberNames:"সদস্যের নাম",
    memberIds:"সদস্যের আইডি",date:"জমা দেওয়ার তারিখ"},
@@ -4960,7 +5011,7 @@ function setStep(n,scroll){
   expandStep(step);
   refreshStepChrome();
   hideStepTip();
-  if(step===TOTAL)validationTouched=true;
+  if(step===TOTAL){validationTouched=true;validationExpanded=false;}
   updateValidation();
   if(scroll&&isWizard())window.scrollTo(0,0);
   syncExportReserve();
@@ -5160,6 +5211,7 @@ function applyNewLang(){
   $("welcomeGuideList").innerHTML=c.guideItems.map(function(x){return "<li>"+x+"</li>"}).join("");
   refreshStepChrome();
   refreshCollapseLbl();
+  if(typeof syncThemeBtn==="function")syncThemeBtn();
   updateValidation();
   syncExportReserve();
   setSaveIndicator(saveState);
@@ -5171,6 +5223,7 @@ $("langBn").addEventListener("click",applyNewLang);
 
 /* ----- validation UX: compact warning + tap-to-fix chips ----- */
 var validationTouched=false;
+var validationExpanded=false; /* mobile: collapsed summary by default */
 function missingFields(){
   var m=[];
   function v(id){var e=$(id);return e?e.value.trim():""}
@@ -5207,7 +5260,8 @@ function updateValidation(){
   var miss=missingFields(),wasHidden=box.hidden,c=t();
   document.querySelectorAll(".controls-col .field-invalid").forEach(function(el){
     el.classList.remove("field-invalid");el.removeAttribute("aria-invalid");});
-  if(!miss.length){box.hidden=true;box.innerHTML="";}
+  if(!miss.length){box.hidden=true;box.innerHTML="";validationExpanded=false;
+    box.classList.remove("vb-open");}
   else{
     box.hidden=false;
     /* grouped by wizard step: plain sentences ("Your name is
@@ -5217,14 +5271,26 @@ function updateValidation(){
     var steps=[];
     miss.forEach(function(m){
       if(steps.indexOf(m.step)<0)steps.push(m.step);});
-    box.innerHTML=steps.map(function(stepNo){
+    box.classList.toggle("vb-open",validationExpanded);
+    /* compact summary first: on mobile the details stay collapsed
+       behind it (separate from Show Export Options) so the fixed
+       sheet cannot cover the A4; desktop always shows details */
+    box.innerHTML='<button type="button" class="vb-summary" id="validationSummary" '+
+      'aria-expanded="'+(validationExpanded?"true":"false")+'" aria-controls="validationDetails">'+
+      '<span class="vb-icon" aria-hidden="true">!</span>'+
+      '<span class="vb-summary-lbl">'+c.issuesToFix(miss.length)+'</span>'+
+      '<svg class="vb-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+      'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+      '<path d="M6 9l6 6 6-6"/></svg></button>'+
+      '<div class="vb-details" id="validationDetails">'+
+      steps.map(function(stepNo){
       var group=miss.filter(function(m){return m.step===stepNo});
       var msg=group.map(function(m){return c.emptyMsg(c.fields[m.key])}).join(" ");
       return '<div class="vb-row">'+
         '<span class="vb-msg"><span class="vb-icon" aria-hidden="true">!</span>'+msg+'</span>'+
         '<button type="button" class="vb-edit" data-step="'+stepNo+'">'+
         (c.editStep[stepNo]||c.fix)+' ›</button></div>';
-    }).join("");
+    }).join("")+'</div>';
     if(validationTouched)miss.forEach(function(m){
       var el=m.focusEl||(m.focus?$(m.focus):null);
       if(el){el.classList.add("field-invalid");el.setAttribute("aria-invalid","true");}
@@ -5234,6 +5300,14 @@ function updateValidation(){
   if(wasHidden!==box.hidden)window.dispatchEvent(new Event("resize"));
 }
 $("validationBox").addEventListener("click",function(e){
+  var sum=e.target.closest?e.target.closest(".vb-summary"):null;
+  if(sum){
+    validationExpanded=!validationExpanded;
+    $("validationBox").classList.toggle("vb-open",validationExpanded);
+    sum.setAttribute("aria-expanded",validationExpanded?"true":"false");
+    syncExportReserve();
+    return;
+  }
   var btn=e.target.closest?e.target.closest(".vb-edit"):null;
   if(!btn)return;
   var stepNo=+btn.dataset.step;
@@ -5249,6 +5323,11 @@ function showStepTip(m){
   el.hidden=false;
 }
 function hideStepTip(){var el=$("stepTip");if(el){el.hidden=true;el.textContent="";}}
+if(window.matchMedia){
+  var vbMq=matchMedia("(max-width:768px)");
+  var onVbMq=function(e){if(e.matches){validationExpanded=false;updateValidation();}};
+  if(vbMq.addEventListener)vbMq.addEventListener("change",onVbMq);
+}
 var validationTimer=null;
 function scheduleValidation(){
   clearTimeout(validationTimer);
